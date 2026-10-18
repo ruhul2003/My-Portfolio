@@ -1283,6 +1283,48 @@ function AdminDashboardContent() {
                                                     </div>
                                                 </div>
                                             )}
+
+                                            {/* Tab 2: BACKEND CONTENT */}
+                                            {techCategoryTab === 'backend' && (
+                                                <div className="space-y-3 pt-2">
+                                                    <div className="space-y-1.5">
+                                                        <div className="flex justify-between items-center text-[11px] text-gray-400">
+                                                            <span>Selected Backend Tech:</span>
+                                                            <span>{backendTech.length} selected</span>
+                                                        </div>
+                                                        <div className="min-h-[42px] p-2 bg-zinc-950 border border-zinc-850 rounded-xl flex flex-wrap gap-1.5 items-center">
+                                                            {backendTech.length === 0 ? (
+                                                                <span className="text-xs text-gray-500 italic px-1">No backend tech selected yet. Click quick-picks below or type custom.</span>
+                                                            ) : (
+                                                                backendTech.map((tech) => (
+                                                                    <TechBadge
+                                                                        key={tech}
+                                                                        name={tech}
+                                                                        size="xs"
+                                                                        onRemove={() => removeTechFromCategory('backend', tech)}
+                                                                    />
+                                                                ))
+                                                            )}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="space-y-1.5">
+                                                        <span className="text-[11px] font-semibold text-gray-400">Quick Select Backend:</span>
+                                                        <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-zinc-950/60 rounded-xl border border-zinc-850/80">
+                                                            {BACKEND_TECH_LIST.map((tech) => (
+                                                                <TechBadge
+                                                                    key={tech}
+                                                                    name={tech}
+                                                                    variant="chip"
+                                                                    size="xs"
+                                                                    selected={backendTech.includes(tech)}
+                                                                    onClick={() => toggleTech('backend', tech)}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="space-y-2.5">
                                             <div className="flex justify-between items-center">
