@@ -224,3 +224,175 @@ export const TECH_METADATA = {
   'Jest': { icon: SiJest, color: '#C21325', category: TECH_CATEGORIES.OTHER },
   'Cypress': { icon: SiCypress, color: '#17202C', darkColor: '#69D3A7', category: TECH_CATEGORIES.OTHER },
 };
+
+// Common aliases mapping to canonical technology names
+export const TECH_ALIASES = {
+  'reactjs': 'React',
+  'react.js': 'React',
+  'nextjs': 'Next.js',
+  'next': 'Next.js',
+  'next.js': 'Next.js',
+  'vue': 'Vue.js',
+  'vuejs': 'Vue.js',
+  'ts': 'TypeScript',
+  'typescript': 'TypeScript',
+  'js': 'JavaScript',
+  'javascript': 'JavaScript',
+  'tailwind': 'Tailwind CSS',
+  'tailwindcss': 'Tailwind CSS',
+  'html': 'HTML5',
+  'html5': 'HTML5',
+  'css': 'CSS3',
+  'css3': 'CSS3',
+  'nodejs': 'Node.js',
+  'node': 'Node.js',
+  'node.js': 'Node.js',
+  'expressjs': 'Express',
+  'express.js': 'Express',
+  'express': 'Express',
+  'mongo': 'MongoDB',
+  'mongodb': 'MongoDB',
+  'postgres': 'PostgreSQL',
+  'postgresql': 'PostgreSQL',
+  'mysql': 'MySQL',
+  'c#': 'C#',
+  'csharp': 'C#',
+  'dotnet': '.NET',
+  '.net': '.NET',
+  'golang': 'Go',
+  'rails': 'Ruby on Rails',
+  'rubyonrails': 'Ruby on Rails',
+  'framer': 'Framer Motion',
+  'framermotion': 'Framer Motion',
+  'react-router': 'React Router',
+  'reactrouter': 'React Router',
+  'mui': 'Material UI',
+  'material-ui': 'Material UI',
+  'chakra': 'Chakra UI',
+  'chakra-ui': 'Chakra UI',
+  'tanstack': 'TanStack Query',
+  'tanstack query': 'TanStack Query',
+  'react-query': 'TanStack Query',
+  'react query': 'TanStack Query',
+  'rest': 'REST API',
+  'rest api': 'REST API',
+  'restful api': 'REST API',
+  'api': 'REST API',
+};
+
+/**
+ * Infer category for a technology name if not explicitly set
+ */
+export function inferCategory(name) {
+  if (!name || typeof name !== 'string') return TECH_CATEGORIES.OTHER;
+  
+  const normalized = name.trim().toLowerCase();
+  
+  // Check exact/alias match first
+  const canonical = TECH_ALIASES[normalized] || Object.keys(TECH_METADATA).find(k => k.toLowerCase() === normalized);
+  if (canonical && TECH_METADATA[canonical]) {
+    return TECH_METADATA[canonical].category;
+  }
+  
+  // Heuristic patterns
+  if (/(react|vue|angular|svelte|html|css|tailwind|style|ui|frontend|front-end|dom|redux|web)/i.test(normalized)) {
+    return TECH_CATEGORIES.FRONTEND;
+  }
+  if (/(node|express|backend|back-end|sql|mongo|db|database|server|api|django|flask|spring|fastapi|graphql|prisma|redis)/i.test(normalized)) {
+    return TECH_CATEGORIES.BACKEND;
+  }
+  return TECH_CATEGORIES.OTHER;
+}
+
+/**
+ * Retrieve comprehensive metadata for any tech name with fallbacks
+ */
+export function getTechDetails(name, explicitCategory) {
+  if (!name || typeof name !== 'string') {
+    return {
+      name: 'Code',
+      canonicalName: 'Code',
+      icon: FaCode,
+      color: '#65a30d',
+      darkColor: '#C4F000',
+      category: explicitCategory || TECH_CATEGORIES.OTHER,
+    };
+  }
+
+  const cleanName = name.trim();
+  const normalized = cleanName.toLowerCase();
+
+  // Try alias
+  const aliasTarget = TECH_ALIASES[normalized];
+  if (aliasTarget && TECH_METADATA[aliasTarget]) {
+    const meta = TECH_METADATA[aliasTarget];
+    return {
+      name: cleanName,
+      canonicalName: aliasTarget,
+      icon: meta.icon,
+      color: meta.color,
+      darkColor: meta.darkColor || meta.color,
+      category: explicitCategory || meta.category,
+    };
+  }
+
+  // Try case-insensitive lookup
+  const exactKey = Object.keys(TECH_METADATA).find(k => k.toLowerCase() === normalized);
+  if (exactKey && TECH_METADATA[exactKey]) {
+    const meta = TECH_METADATA[exactKey];
+    return {
+      name: exactKey,
+      canonicalName: exactKey,
+      icon: meta.icon,
+      color: meta.color,
+      darkColor: meta.darkColor || meta.color,
+      category: explicitCategory || meta.category,
+    };
+  }
+
+  // Fallback for custom tech
+  const category = explicitCategory || inferCategory(cleanName);
+  let fallbackIcon = FaCode;
+  if (category === TECH_CATEGORIES.FRONTEND) fallbackIcon = FaLayerGroup;
+  else if (category === TECH_CATEGORIES.BACKEND) fallbackIcon = FaServer;
+  else if (category === TECH_CATEGORIES.OTHER) fallbackIcon = FaTools;
+
+  return {
+    name: cleanName,
+    canonicalName: cleanName,
+    icon: fallbackIcon,
+    color: '#65a30d',
+    darkColor: '#C4F000',
+    category,
+    isCustom: true,
+  };
+}
+
+/**
+ * Convert legacy unstructured technologies array into structured techStack
+ */
+export function categorizeLegacyTechnologies(technologies = []) {
+  const result = {
+    frontend: [],
+    backend: [],
+    other: [],
+  };
+
+  if (!Array.isArray(technologies)) return result;
+
+  technologies.forEach((tech) => {
+    if (!tech || typeof tech !== 'string') return;
+    const details = getTechDetails(tech);
+    const cat = details.category || TECH_CATEGORIES.OTHER;
+    if (cat === TECH_CATEGORIES.FRONTEND && !result.frontend.includes(details.name)) {
+      result.frontend.push(details.name);
+    } else if (cat === TECH_CATEGORIES.BACKEND && !result.backend.includes(details.name)) {
+      result.backend.push(details.name);
+    } else if (!result.other.includes(details.name)) {
+      result.other.push(details.name);
+    }
+  });
+
+  return result;
+}
+
