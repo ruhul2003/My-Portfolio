@@ -10,7 +10,8 @@ A premium, full-stack personal portfolio and Content Management System (CMS) bui
 *   **Dynamic Banner Section:** Clean, side-gliding fade entry animations with slow-pulsing decorative background glows. Features an infinite-scrolling horizontal developer marquee that pauses on hover.
 *   **Split-Grid Bio Layout:** A structured two-column about section highlighting core values, professional highlights, and statistics.
 *   **Modern Card Grid Timeline:** Experience and education details are organized into a responsive multi-column grid of hover-reactive glass cards featuring contextual indicator icons.
-*   **Interactive Projects Showcase:** Custom dynamic project cards that open a detailed media slider displaying project screenshots and captions.
+*   **Interactive Projects Showcase:** Custom dynamic project cards with categorized tech stack badges (Frontend, Backend, Other) featuring small brand icons, responsive pagination, and detailed media sliders.
+*   **Categorized Tech Stack Management:** Full administrative support to select and customize technologies for frontend, backend, and tools/devops with instant icon rendering and quick-pick chips.
 *   **Certifications & Awards Grid:** A section detailing credentials, complete with direct external verification link indicators.
 *   **Responsive Forms:** Contact submission inputs with instant status indicators.
 
