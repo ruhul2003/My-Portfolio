@@ -1167,17 +1167,122 @@ function AdminDashboardContent() {
                                                 <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://example.com" className="w-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-white pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C4F000]/50 transition-all" />
                                             </div>
                                         </div>
-                                        <div className="space-y-1.5">
-                                            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Technologies (Hit Enter/Comma)</label>
-                                            <div className="w-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-xl p-2.5 flex flex-wrap gap-1.5 items-center">
-                                                {technologies.map((tech, idx) => (
-                                                    <span key={idx} className="text-xs bg-zinc-850 border border-zinc-750 text-white px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                                                        {tech}
-                                                        <button type="button" onClick={() => removeTech(idx)} className="text-gray-500 hover:text-red-400"><FaTimes className="text-[10px]" /></button>
-                                                    </span>
-                                                ))}
-                                                <input type="text" value={techInput} onChange={(e) => setTechInput(e.target.value)} onKeyDown={handleAddTech} placeholder={technologies.length === 0 ? "e.g. NextJS, Tailwind" : "Add..."} className="bg-transparent text-white border-none outline-none focus:ring-0 text-sm flex-1 min-w-[100px] py-0.5" />
+                                        {/* CATEGORIZED TECH STACK SECTION */}
+                                        <div className="space-y-3 bg-zinc-900/40 p-4 rounded-2xl border border-zinc-800/80">
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <label className="text-xs font-bold text-gray-200 uppercase tracking-wider flex items-center gap-2">
+                                                    <span className="w-2 h-2 rounded-full bg-[#C4F000]"></span>
+                                                    Tech Stack (Frontend, Backend & Other)
+                                                </label>
+                                                <span className="text-[11px] text-gray-400">
+                                                    Total: <span className="text-[#C4F000] font-bold">{frontendTech.length + backendTech.length + otherTech.length}</span>
+                                                </span>
                                             </div>
+
+                                            {/* Category Tabs */}
+                                            <div className="grid grid-cols-3 gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setTechCategoryTab('frontend')}
+                                                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                                                        techCategoryTab === 'frontend'
+                                                            ? 'bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black shadow-md'
+                                                            : 'text-gray-400 hover:text-white hover:bg-zinc-900'
+                                                    }`}
+                                                >
+                                                    <FaLayerGroup className="text-xs" />
+                                                    <span>Frontend</span>
+                                                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                                                        techCategoryTab === 'frontend'
+                                                            ? 'bg-black/20 text-white dark:bg-black/20 dark:text-black'
+                                                            : 'bg-zinc-800 text-gray-400'
+                                                    }`}>
+                                                        {frontendTech.length}
+                                                    </span>
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setTechCategoryTab('backend')}
+                                                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                                                        techCategoryTab === 'backend'
+                                                            ? 'bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black shadow-md'
+                                                            : 'text-gray-400 hover:text-white hover:bg-zinc-900'
+                                                    }`}
+                                                >
+                                                    <FaServer className="text-xs" />
+                                                    <span>Backend</span>
+                                                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                                                        techCategoryTab === 'backend'
+                                                            ? 'bg-black/20 text-white dark:bg-black/20 dark:text-black'
+                                                            : 'bg-zinc-800 text-gray-400'
+                                                    }`}>
+                                                        {backendTech.length}
+                                                    </span>
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setTechCategoryTab('other')}
+                                                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                                                        techCategoryTab === 'other'
+                                                            ? 'bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black shadow-md'
+                                                            : 'text-gray-400 hover:text-white hover:bg-zinc-900'
+                                                    }`}
+                                                >
+                                                    <FaTools className="text-xs" />
+                                                    <span>Other</span>
+                                                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                                                        techCategoryTab === 'other'
+                                                            ? 'bg-black/20 text-white dark:bg-black/20 dark:text-black'
+                                                            : 'bg-zinc-800 text-gray-400'
+                                                    }`}>
+                                                        {otherTech.length}
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                            {/* Tab 1: FRONTEND CONTENT */}
+                                            {techCategoryTab === 'frontend' && (
+                                                <div className="space-y-3 pt-2">
+                                                    <div className="space-y-1.5">
+                                                        <div className="flex justify-between items-center text-[11px] text-gray-400">
+                                                            <span>Selected Frontend Tech:</span>
+                                                            <span>{frontendTech.length} selected</span>
+                                                        </div>
+                                                        <div className="min-h-[42px] p-2 bg-zinc-950 border border-zinc-850 rounded-xl flex flex-wrap gap-1.5 items-center">
+                                                            {frontendTech.length === 0 ? (
+                                                                <span className="text-xs text-gray-500 italic px-1">No frontend tech selected yet. Click quick-picks below or type custom.</span>
+                                                            ) : (
+                                                                frontendTech.map((tech) => (
+                                                                    <TechBadge
+                                                                        key={tech}
+                                                                        name={tech}
+                                                                        size="xs"
+                                                                        onRemove={() => removeTechFromCategory('frontend', tech)}
+                                                                    />
+                                                                ))
+                                                            )}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="space-y-1.5">
+                                                        <span className="text-[11px] font-semibold text-gray-400">Quick Select Frontend:</span>
+                                                        <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-zinc-950/60 rounded-xl border border-zinc-850/80">
+                                                            {FRONTEND_TECH_LIST.map((tech) => (
+                                                                <TechBadge
+                                                                    key={tech}
+                                                                    name={tech}
+                                                                    variant="chip"
+                                                                    size="xs"
+                                                                    selected={frontendTech.includes(tech)}
+                                                                    onClick={() => toggleTech('frontend', tech)}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="space-y-2.5">
                                             <div className="flex justify-between items-center">
