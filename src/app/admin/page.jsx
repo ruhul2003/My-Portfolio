@@ -343,7 +343,44 @@ function AdminDashboardContent() {
         setImages(prev => prev.filter((_, idx) => idx !== index));
     };
 
-    // PROJECT TAGS
+    // PROJECT TAGS & CATEGORIZED TECH STACK
+    const toggleTech = (category, techName) => {
+        if (category === 'frontend') {
+            setFrontendTech(prev => prev.includes(techName) ? prev.filter(t => t !== techName) : [...prev, techName]);
+        } else if (category === 'backend') {
+            setBackendTech(prev => prev.includes(techName) ? prev.filter(t => t !== techName) : [...prev, techName]);
+        } else if (category === 'other') {
+            setOtherTech(prev => prev.includes(techName) ? prev.filter(t => t !== techName) : [...prev, techName]);
+        }
+    };
+
+    const removeTechFromCategory = (category, techName) => {
+        if (category === 'frontend') {
+            setFrontendTech(prev => prev.filter(t => t !== techName));
+        } else if (category === 'backend') {
+            setBackendTech(prev => prev.filter(t => t !== techName));
+        } else if (category === 'other') {
+            setOtherTech(prev => prev.filter(t => t !== techName));
+        }
+    };
+
+    const handleAddCustomTechToCategory = (category, e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            const tag = customTechInput.trim().replace(/,/g, '');
+            if (!tag) return;
+
+            if (category === 'frontend') {
+                if (!frontendTech.includes(tag)) setFrontendTech(prev => [...prev, tag]);
+            } else if (category === 'backend') {
+                if (!backendTech.includes(tag)) setBackendTech(prev => [...prev, tag]);
+            } else if (category === 'other') {
+                if (!otherTech.includes(tag)) setOtherTech(prev => [...prev, tag]);
+            }
+            setCustomTechInput('');
+        }
+    };
+
     const handleAddTech = (e) => {
         if (e.key === 'Enter' || e.key === ',') {
             e.preventDefault();
