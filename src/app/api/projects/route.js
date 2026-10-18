@@ -34,7 +34,15 @@ export async function GET() {
     }
 
     const projects = await Project.find({}).sort({ order: 1, createdAt: -1 });
-    return NextResponse.json({ success: true, data: projects }, { status: 200 });
+    return NextResponse.json(
+      { success: true, data: projects },
+      {
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120',
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }

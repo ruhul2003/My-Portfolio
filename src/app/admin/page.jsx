@@ -247,6 +247,10 @@ function AdminDashboardContent() {
             const data = await res.json();
             if (data.success) {
                 setProjects(projects.filter(p => p._id !== id));
+                if (typeof window !== 'undefined') {
+                    try { sessionStorage.removeItem('portfolio_projects_cache'); } catch (e) {}
+                    window.dispatchEvent(new Event('portfolio_projects_updated'));
+                }
             } else {
                 alert(data.message || "Failed to delete project");
             }
@@ -425,6 +429,10 @@ function AdminDashboardContent() {
                     items: reordered.map(p => ({ id: p._id, order: p.order }))
                 }),
             });
+            if (typeof window !== 'undefined') {
+                try { sessionStorage.removeItem('portfolio_projects_cache'); } catch (e) {}
+                window.dispatchEvent(new Event('portfolio_projects_updated'));
+            }
         } catch (err) {
             console.error("Error updating project order:", err);
         }
@@ -592,6 +600,10 @@ function AdminDashboardContent() {
 
                 const data = await res.json();
                 if (data.success) {
+                    if (typeof window !== 'undefined') {
+                        try { sessionStorage.removeItem('portfolio_projects_cache'); } catch (e) {}
+                        window.dispatchEvent(new Event('portfolio_projects_updated'));
+                    }
                     closeModal();
                     fetchProjects();
                 } else {

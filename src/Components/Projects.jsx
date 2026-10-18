@@ -11,10 +11,36 @@ import TechIcon from '@/Components/TechIcon';
 import { categorizeLegacyTechnologies } from '@/lib/techStackRegistry';
 import { FaLayerGroup, FaServer, FaTools } from 'react-icons/fa';
 
+// Module-level persistent cache across client-side page navigation
+let memoryProjectsCache = null;
+let memoryAdminCache = null;
+
+const getCachedProjects = () => {
+    if (memoryProjectsCache && Array.isArray(memoryProjectsCache) && memoryProjectsCache.length > 0) {
+        return memoryProjectsCache;
+    }
+    if (typeof window !== 'undefined') {
+        try {
+            const stored = sessionStorage.getItem('portfolio_projects_cache');
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    memoryProjectsCache = parsed;
+                    return parsed;
+                }
+            }
+        } catch (e) {
+            // Ignore parse errors
+        }
+    }
+    return [];
+};
+
 const Projects = () => {
-    const [projects, setProjects] = useState([]);
-    const [isAdmin, setIsAdmin] = useState(false);
-    const [loading, setLoading] = useState(true);
+    const initialProjects = getCachedProjects();
+    const [projects, setProjects] = useState(initialProjects);
+    const [isAdmin, setIsAdmin] = useState(memoryAdminCache ?? false);
+    const [loading, setLoading] = useState(initialProjects.length === 0);
     const [selectedProject, setSelectedProject] = useState(null);
     const [currentImgIndex, setCurrentImgIndex] = useState(0);
     const [selectedCategory, setSelectedCategory] = useState('All');
@@ -22,29 +48,62 @@ const Projects = () => {
     const PROJECTS_PER_PAGE = 6;
     const router = useRouter();
 
-    // Fetch projects and admin status
+    // Fetch projects and admin status with Stale-While-Revalidate
     useEffect(() => {
+        let isMounted = true;
+
+        // If sessionStorage had data on client mount but state was initialized during SSR
+        if (projects.length === 0) {
+            const cached = getCachedProjects();
+            if (cached.length > 0 && isMounted) {
+                setProjects(cached);
+                setLoading(false);
+            }
+        }
+
         const fetchData = async () => {
             try {
-                // Fetch projects
-                const projectsRes = await fetch('/api/projects');
+                const [projectsRes, statusRes] = await Promise.all([
+                    fetch('/api/projects'),
+                    fetch('/api/auth/status')
+                ]);
+
                 const projectsData = await projectsRes.json();
-                if (projectsData.success) {
+                if (projectsData.success && isMounted) {
                     setProjects(projectsData.data);
+                    memoryProjectsCache = projectsData.data;
+                    try {
+                        sessionStorage.setItem('portfolio_projects_cache', JSON.stringify(projectsData.data));
+                    } catch (e) {
+                        // Ignore quota limit if base64 images exceed browser storage
+                    }
                 }
 
-                // Fetch admin status
-                const statusRes = await fetch('/api/auth/status');
                 const statusData = await statusRes.json();
-                setIsAdmin(statusData.authenticated);
+                if (isMounted) {
+                    setIsAdmin(statusData.authenticated);
+                    memoryAdminCache = statusData.authenticated;
+                }
             } catch (err) {
-                console.error("Error fetching data:", err);
+                console.error("Error fetching projects data:", err);
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         };
 
         fetchData();
+
+        const handleProjectsUpdate = () => {
+            fetchData();
+        };
+        window.addEventListener('portfolio_projects_updated', handleProjectsUpdate);
+
+        return () => {
+            isMounted = false;
+            window.removeEventListener('portfolio_projects_updated', handleProjectsUpdate);
+        };
     }, []);
 
     const handleDelete = async (id, e) => {
@@ -57,7 +116,15 @@ const Projects = () => {
             });
             const data = await res.json();
             if (data.success) {
-                setProjects(projects.filter(p => p._id !== id));
+                const updated = projects.filter(p => p._id !== id);
+                setProjects(updated);
+                memoryProjectsCache = updated;
+                try {
+                    sessionStorage.setItem('portfolio_projects_cache', JSON.stringify(updated));
+                } catch (e) {}
+                if (typeof window !== 'undefined') {
+                    window.dispatchEvent(new Event('portfolio_projects_updated'));
+                }
             } else {
                 alert(data.message || "Failed to delete project");
             }
@@ -135,7 +202,7 @@ const Projects = () => {
             </div>
 
             {/* Category Filter Pills */}
-            {!loading && projects.length > 0 && (
+            {projects.length > 0 && (
                 <div className="w-9/12 mx-auto mb-10 flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
                     {categories.map((cat) => (
                         <button
@@ -156,10 +223,34 @@ const Projects = () => {
 
             {/* Projects Grid */}
             <div className="w-9/12 mx-auto">
-                {loading ? (
-                    <div className="flex flex-col items-center justify-center py-20">
-                        <div className="w-12 h-12 border-4 border-[#65a30d] dark:border-[#C4F000] border-t-transparent rounded-full animate-spin"></div>
-                        <p className="text-slate-600 dark:text-gray-400 mt-4">Loading projects...</p>
+                {loading && projects.length === 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {[...Array(6)].map((_, i) => (
+                            <div
+                                key={i}
+                                className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800/80 overflow-hidden shadow-xs animate-pulse flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="aspect-video bg-slate-200 dark:bg-zinc-800 w-full" />
+                                    <div className="p-5 space-y-3">
+                                        <div className="h-5 bg-slate-200 dark:bg-zinc-800 rounded-md w-3/4" />
+                                        <div className="h-3.5 bg-slate-200 dark:bg-zinc-800 rounded-md w-full" />
+                                        <div className="h-3.5 bg-slate-200 dark:bg-zinc-800 rounded-md w-4/5" />
+                                        <div className="flex gap-2 pt-2">
+                                            <div className="h-5 bg-slate-200 dark:bg-zinc-800 rounded-full w-14" />
+                                            <div className="h-5 bg-slate-200 dark:bg-zinc-800 rounded-full w-16" />
+                                            <div className="h-5 bg-slate-200 dark:bg-zinc-800 rounded-full w-12" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="px-5 pb-5 pt-0">
+                                    <div className="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
+                                        <div className="h-4 bg-slate-200 dark:bg-zinc-800 rounded-md w-24" />
+                                        <div className="h-4 bg-slate-200 dark:bg-zinc-800 rounded-md w-4" />
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 ) : filteredProjects.length === 0 ? (
                     <div className="text-center py-20 text-slate-500 dark:text-gray-500">
