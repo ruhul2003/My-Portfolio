@@ -566,7 +566,21 @@ function AdminDashboardContent() {
                 }
 
                 const finalCategory = category === 'Custom' ? (customCategory.trim() || 'Other') : category;
-                const payload = { title, description, link, technologies, images, category: finalCategory, order: Number(order) };
+                const finalTechnologies = Array.from(new Set([...frontendTech, ...backendTech, ...otherTech]));
+                const payload = {
+                    title,
+                    description,
+                    link,
+                    techStack: {
+                        frontend: frontendTech,
+                        backend: backendTech,
+                        other: otherTech,
+                    },
+                    technologies: finalTechnologies,
+                    images,
+                    category: finalCategory,
+                    order: Number(order),
+                };
                 const url = editingId ? `/api/projects/${editingId}` : '/api/projects';
                 const method = editingId ? 'PUT' : 'POST';
 
@@ -1367,6 +1381,42 @@ function AdminDashboardContent() {
                                                     </div>
                                                 </div>
                                             )}
+
+                                            {/* Custom Tech Input for Active Category */}
+                                            <div className="pt-3 border-t border-zinc-800/60">
+                                                <label className="text-[11px] font-semibold text-gray-400 block mb-1">
+                                                    Add Custom {techCategoryTab === 'frontend' ? 'Frontend' : techCategoryTab === 'backend' ? 'Backend' : 'Other/DevOps'} Tech:
+                                                </label>
+                                                <div className="flex gap-2">
+                                                    <input
+                                                        type="text"
+                                                        value={customTechInput}
+                                                        onChange={(e) => setCustomTechInput(e.target.value)}
+                                                        onKeyDown={(e) => handleAddCustomTechToCategory(techCategoryTab, e)}
+                                                        placeholder={`e.g. ${techCategoryTab === 'frontend' ? 'Astro, GSAP' : techCategoryTab === 'backend' ? 'Cassandra, RabbitMQ' : 'Turborepo, Jenkins'} (Hit Enter)`}
+                                                        className="flex-1 bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-white text-xs px-3 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#C4F000]/50"
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            const tag = customTechInput.trim().replace(/,/g, '');
+                                                            if (!tag) return;
+                                                            if (techCategoryTab === 'frontend') {
+                                                                if (!frontendTech.includes(tag)) setFrontendTech(prev => [...prev, tag]);
+                                                            } else if (techCategoryTab === 'backend') {
+                                                                if (!backendTech.includes(tag)) setBackendTech(prev => [...prev, tag]);
+                                                            } else {
+                                                                if (!otherTech.includes(tag)) setOtherTech(prev => [...prev, tag]);
+                                                            }
+                                                            setCustomTechInput('');
+                                                        }}
+                                                        className="px-3 py-2 bg-zinc-800 hover:bg-zinc-700 text-[#65a30d] dark:text-[#C4F000] text-xs font-semibold rounded-xl flex items-center gap-1 transition-colors cursor-pointer"
+                                                    >
+                                                        <FaPlus className="text-[10px]" /> Add
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div className="space-y-2.5">
                                             <div className="flex justify-between items-center">
