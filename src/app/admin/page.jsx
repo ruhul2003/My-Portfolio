@@ -403,6 +403,11 @@ function AdminDashboardContent() {
         setDescription('');
         setLink('');
         setTechnologies([]);
+        setFrontendTech([]);
+        setBackendTech([]);
+        setOtherTech([]);
+        setTechCategoryTab('frontend');
+        setCustomTechInput('');
         setImages([]);
         setCategory('E-Commerce');
         setCustomCategory('');
@@ -417,8 +422,23 @@ function AdminDashboardContent() {
         setTitle(project.title);
         setDescription(project.description);
         setLink(project.link || '');
-        setTechnologies(project.technologies || []);
         setImages(project.images || []);
+
+        // Load structured techStack or auto-categorize legacy technologies
+        if (project.techStack && (project.techStack.frontend?.length || project.techStack.backend?.length || project.techStack.other?.length)) {
+            setFrontendTech(project.techStack.frontend || []);
+            setBackendTech(project.techStack.backend || []);
+            setOtherTech(project.techStack.other || []);
+            setTechnologies(project.technologies || []);
+        } else {
+            const categorized = categorizeLegacyTechnologies(project.technologies || []);
+            setFrontendTech(categorized.frontend);
+            setBackendTech(categorized.backend);
+            setOtherTech(categorized.other);
+            setTechnologies(project.technologies || []);
+        }
+        setTechCategoryTab('frontend');
+        setCustomTechInput('');
         
         const projCategory = project.category || 'Other';
         if (PREDEFINED_CATEGORIES.includes(projCategory)) {
