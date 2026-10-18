@@ -103,6 +103,13 @@ const Projects = () => {
         }
     }, [totalPages, currentPage]);
 
+    // Categorized tech stack for modal display
+    const selectedTechStack = selectedProject ? (
+        (selectedProject.techStack && (selectedProject.techStack.frontend?.length || selectedProject.techStack.backend?.length || selectedProject.techStack.other?.length))
+            ? selectedProject.techStack
+            : categorizeLegacyTechnologies(selectedProject.technologies || [])
+    ) : { frontend: [], backend: [], other: [] };
+
     return (
         <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-slate-50 dark:bg-[#0a0a0a] py-16 transition-colors duration-300">
             {/* Header / Intro */}
@@ -419,19 +426,73 @@ const Projects = () => {
                                         </div>
                                     </div>
 
-                                    {/* Tech Tags */}
-                                    {selectedProject.technologies && selectedProject.technologies.length > 0 && (
-                                        <div>
-                                            <h4 className="text-xs font-semibold text-slate-500 dark:text-gray-500 uppercase tracking-wider mb-2">Technologies Used</h4>
-                                            <div className="flex flex-wrap gap-2">
-                                                {selectedProject.technologies.map((tech, idx) => (
-                                                    <span
-                                                        key={idx}
-                                                        className="text-sm bg-slate-100 border border-slate-300 dark:bg-zinc-900 dark:border-zinc-800 text-slate-800 dark:text-gray-300 px-4 py-1.5 rounded-full"
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
+                                    {/* Categorized Tech Stack */}
+                                    {((selectedTechStack.frontend && selectedTechStack.frontend.length > 0) ||
+                                      (selectedTechStack.backend && selectedTechStack.backend.length > 0) ||
+                                      (selectedTechStack.other && selectedTechStack.other.length > 0)) && (
+                                        <div className="space-y-4 pt-2">
+                                            <h4 className="text-xs font-bold text-slate-500 dark:text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                                                <span className="w-2 h-2 rounded-full bg-[#65a30d] dark:bg-[#C4F000]"></span>
+                                                Tech Stack (Frontend, Backend & Other)
+                                            </h4>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                                {/* Frontend */}
+                                                {selectedTechStack.frontend && selectedTechStack.frontend.length > 0 && (
+                                                    <div className="bg-slate-100/70 dark:bg-zinc-900/60 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col justify-between">
+                                                        <div>
+                                                            <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-800 dark:text-zinc-200 uppercase tracking-wide">
+                                                                <span className="p-1.5 rounded-lg bg-[#65a30d]/10 dark:bg-[#C4F000]/10 text-[#65a30d] dark:text-[#C4F000]">
+                                                                    <FaLayerGroup className="text-xs" />
+                                                                </span>
+                                                                Frontend
+                                                            </div>
+                                                            <div className="flex flex-wrap gap-1.5">
+                                                                {selectedTechStack.frontend.map((tech, idx) => (
+                                                                    <TechBadge key={idx} name={tech} size="sm" />
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {/* Backend */}
+                                                {selectedTechStack.backend && selectedTechStack.backend.length > 0 && (
+                                                    <div className="bg-slate-100/70 dark:bg-zinc-900/60 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col justify-between">
+                                                        <div>
+                                                            <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-800 dark:text-zinc-200 uppercase tracking-wide">
+                                                                <span className="p-1.5 rounded-lg bg-[#65a30d]/10 dark:bg-[#C4F000]/10 text-[#65a30d] dark:text-[#C4F000]">
+                                                                    <FaServer className="text-xs" />
+                                                                </span>
+                                                                Backend
+                                                            </div>
+                                                            <div className="flex flex-wrap gap-1.5">
+                                                                {selectedTechStack.backend.map((tech, idx) => (
+                                                                    <TechBadge key={idx} name={tech} size="sm" />
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {/* Other & Tools */}
+                                                {selectedTechStack.other && selectedTechStack.other.length > 0 && (
+                                                    <div className="bg-slate-100/70 dark:bg-zinc-900/60 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col justify-between">
+                                                        <div>
+                                                            <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-800 dark:text-zinc-200 uppercase tracking-wide">
+                                                                <span className="p-1.5 rounded-lg bg-[#65a30d]/10 dark:bg-[#C4F000]/10 text-[#65a30d] dark:text-[#C4F000]">
+                                                                    <FaTools className="text-xs" />
+                                                                </span>
+                                                                Tools & Other
+                                                            </div>
+                                                            <div className="flex flex-wrap gap-1.5">
+                                                                {selectedTechStack.other.map((tech, idx) => (
+                                                                    <TechBadge key={idx} name={tech} size="sm" />
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     )}
