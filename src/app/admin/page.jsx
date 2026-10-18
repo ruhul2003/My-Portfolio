@@ -3,7 +3,16 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrash, FaEdit, FaPlus, FaSignOutAlt, FaImage, FaTimes, FaGlobe, FaBriefcase, FaAward, FaCertificate, FaArrowUp, FaArrowDown, FaTag, FaUser, FaSave } from 'react-icons/fa';
+import { FaTrash, FaEdit, FaPlus, FaSignOutAlt, FaImage, FaTimes, FaGlobe, FaBriefcase, FaAward, FaCertificate, FaArrowUp, FaArrowDown, FaTag, FaUser, FaSave, FaCheck, FaLayerGroup, FaServer, FaTools } from 'react-icons/fa';
+import {
+    FRONTEND_TECH_LIST,
+    BACKEND_TECH_LIST,
+    OTHER_TECH_LIST,
+    categorizeLegacyTechnologies,
+    getTechDetails,
+} from '@/lib/techStackRegistry';
+import TechBadge from '@/Components/TechBadge';
+import TechIcon from '@/Components/TechIcon';
 
 function AdminDashboardContent() {
     const router = useRouter();
@@ -31,6 +40,11 @@ function AdminDashboardContent() {
     const [description, setDescription] = useState('');
     const [link, setLink] = useState('');
     const [technologies, setTechnologies] = useState([]);
+    const [frontendTech, setFrontendTech] = useState([]);
+    const [backendTech, setBackendTech] = useState([]);
+    const [otherTech, setOtherTech] = useState([]);
+    const [techCategoryTab, setTechCategoryTab] = useState('frontend'); // 'frontend' | 'backend' | 'other'
+    const [customTechInput, setCustomTechInput] = useState('');
     const [techInput, setTechInput] = useState('');
     const [images, setImages] = useState([]); // base64 strings
     const [category, setCategory] = useState('E-Commerce');
