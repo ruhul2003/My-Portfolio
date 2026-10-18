@@ -240,18 +240,28 @@ const Projects = () => {
                                             </p>
 
                                             {/* Technologies tags with small icons */}
-                                            {project.technologies && project.technologies.length > 0 && (
-                                                <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                                                    {project.technologies.slice(0, 4).map((tech, idx) => (
-                                                        <TechBadge key={idx} name={tech} size="xs" />
-                                                    ))}
-                                                    {project.technologies.length > 4 && (
-                                                        <span className="text-[10px] bg-slate-100 dark:bg-zinc-800/60 text-slate-600 dark:text-gray-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-zinc-700/50 font-medium">
-                                                            +{project.technologies.length - 4}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            )}
+                                            {(() => {
+                                                const allTech = (project.technologies && project.technologies.length > 0)
+                                                    ? project.technologies
+                                                    : [
+                                                        ...(project.techStack?.frontend || []),
+                                                        ...(project.techStack?.backend || []),
+                                                        ...(project.techStack?.other || []),
+                                                    ];
+                                                if (!allTech || allTech.length === 0) return null;
+                                                return (
+                                                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                                                        {allTech.slice(0, 4).map((tech, idx) => (
+                                                            <TechBadge key={idx} name={tech} size="xs" />
+                                                        ))}
+                                                        {allTech.length > 4 && (
+                                                            <span className="text-[10px] bg-slate-100 dark:bg-zinc-800/60 text-slate-600 dark:text-gray-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-zinc-700/50 font-medium">
+                                                                +{allTech.length - 4}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })()}
                                         </div>
                                     </div>
 

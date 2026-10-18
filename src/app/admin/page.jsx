@@ -775,14 +775,27 @@ function AdminDashboardContent() {
                                                 <h3 className="text-lg font-bold text-white group-hover:text-[#C4F000] transition-colors">{project.title}</h3>
                                                 <p className="text-gray-400 text-xs mt-1.5 line-clamp-2 leading-relaxed">{project.description}</p>
                                                 <div className="flex flex-wrap gap-1.5 mt-3">
-                                                    {project.technologies && project.technologies.slice(0, 6).map((t, techIdx) => (
-                                                        <TechBadge key={techIdx} name={t} size="xs" />
-                                                    ))}
-                                                    {project.technologies && project.technologies.length > 6 && (
-                                                        <span className="text-[10px] bg-zinc-850 border border-zinc-800 text-gray-400 px-2 py-0.5 rounded-full self-center">
-                                                            +{project.technologies.length - 6}
-                                                        </span>
-                                                    )}
+                                                    {(() => {
+                                                        const allTech = (project.technologies && project.technologies.length > 0)
+                                                            ? project.technologies
+                                                            : [
+                                                                ...(project.techStack?.frontend || []),
+                                                                ...(project.techStack?.backend || []),
+                                                                ...(project.techStack?.other || []),
+                                                            ];
+                                                        return (
+                                                            <>
+                                                                {allTech.slice(0, 6).map((t, techIdx) => (
+                                                                    <TechBadge key={techIdx} name={t} size="xs" />
+                                                                ))}
+                                                                {allTech.length > 6 && (
+                                                                    <span className="text-[10px] bg-zinc-850 border border-zinc-800 text-gray-400 px-2 py-0.5 rounded-full self-center">
+                                                                        +{allTech.length - 6}
+                                                                    </span>
+                                                                )}
+                                                            </>
+                                                        );
+                                                    })()}
                                                 </div>
                                             </div>
 
