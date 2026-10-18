@@ -6,6 +6,10 @@ import { FaTrash, FaEdit, FaPlus, FaExternalLinkAlt, FaTimes, FaChevronLeft, FaC
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import TechBadge from '@/Components/TechBadge';
+import TechIcon from '@/Components/TechIcon';
+import { categorizeLegacyTechnologies } from '@/lib/techStackRegistry';
+import { FaLayerGroup, FaServer, FaTools } from 'react-icons/fa';
 
 const Projects = () => {
     const [projects, setProjects] = useState([]);
@@ -228,17 +232,15 @@ const Projects = () => {
                                                 {project.description}
                                             </p>
 
-                                            {/* Technologies tags */}
+                                            {/* Technologies tags with small icons */}
                                             {project.technologies && project.technologies.length > 0 && (
-                                                <div className="flex flex-wrap gap-1.5 mb-2">
-                                                    {project.technologies.slice(0, 3).map((tech, idx) => (
-                                                        <span key={idx} className="text-[11px] bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-gray-300 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-gray-700/30">
-                                                            {tech}
-                                                        </span>
+                                                <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                                                    {project.technologies.slice(0, 4).map((tech, idx) => (
+                                                        <TechBadge key={idx} name={tech} size="xs" />
                                                     ))}
-                                                    {project.technologies.length > 3 && (
-                                                        <span className="text-[11px] bg-slate-100 dark:bg-zinc-800/40 text-slate-600 dark:text-gray-500 px-2 py-0.5 rounded-full border border-slate-200 dark:border-transparent">
-                                                            +{project.technologies.length - 3}
+                                                    {project.technologies.length > 4 && (
+                                                        <span className="text-[10px] bg-slate-100 dark:bg-zinc-800/60 text-slate-600 dark:text-gray-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-zinc-700/50 font-medium">
+                                                            +{project.technologies.length - 4}
                                                         </span>
                                                     )}
                                                 </div>
