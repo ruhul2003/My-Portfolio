@@ -38,6 +38,20 @@ const ProjectSchema = new mongoose.Schema({
     type: [String],
     default: [],
   },
+  techStack: {
+    frontend: {
+      type: [String],
+      default: [],
+    },
+    backend: {
+      type: [String],
+      default: [],
+    },
+    other: {
+      type: [String],
+      default: [],
+    },
+  },
   category: {
     type: String,
     default: 'Other',
