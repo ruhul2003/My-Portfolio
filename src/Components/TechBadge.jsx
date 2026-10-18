@@ -72,7 +72,8 @@ export default function TechBadge({
   return (
     <span
       onClick={onClick}
-      className={`group inline-flex items-center rounded-full font-medium transition-all duration-200 bg-slate-100 dark:bg-zinc-850 text-slate-800 dark:text-zinc-200 border border-slate-200/90 dark:border-zinc-750 hover:border-[#65a30d]/50 dark:hover:border-[#C4F000]/50 hover:bg-white dark:hover:bg-zinc-800 shadow-xs ${sizeClasses[size] || sizeClasses.sm} ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      style={{ '--tech-color': tech.color || '#65a30d' }}
+      className={`group inline-flex items-center rounded-full font-medium transition-all duration-300 bg-white/80 dark:bg-zinc-850/90 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-800 hover:border-[var(--tech-color)]/60 dark:hover:border-[var(--tech-color)]/60 hover:shadow-xs hover:-translate-y-0.5 backdrop-blur-xs ${sizeClasses[size] || sizeClasses.sm} ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       <TechIcon name={tech.name} size={iconSizes[size] || 'sm'} />
       <span className="truncate">{tech.canonicalName || tech.name}</span>
