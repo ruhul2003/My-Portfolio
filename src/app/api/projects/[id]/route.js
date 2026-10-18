@@ -34,6 +34,17 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ success: false, message: 'You must provide at least 1 image.' }, { status: 400 });
     }
 
+    // Sanitize and structure techStack if provided
+    if (body.techStack) {
+      const fe = Array.isArray(body.techStack.frontend) ? body.techStack.frontend : [];
+      const be = Array.isArray(body.techStack.backend) ? body.techStack.backend : [];
+      const ot = Array.isArray(body.techStack.other) ? body.techStack.other : [];
+      body.techStack = { frontend: fe, backend: be, other: ot };
+      if (!body.technologies || body.technologies.length === 0) {
+        body.technologies = Array.from(new Set([...fe, ...be, ...ot]));
+      }
+    }
+
     if (body.order !== undefined && body.order !== null) {
       body.order = Number(body.order);
     }
