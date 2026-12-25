@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const charVariants = {
+const createCharVariants = (duration) => ({
     hidden: {
         opacity: 0,
         y: 10,
@@ -14,13 +14,13 @@ const charVariants = {
         y: 0,
         filter: "blur(0px)",
         transition: {
-            duration: 0.42,
+            duration,
             ease: [0.22, 1, 0.36, 1],
         },
     },
-};
+});
 
-const renderAnimatedTokens = (text, keyPrefix) =>
+const renderAnimatedTokens = (text, keyPrefix, charVariants) =>
     String(text || "")
         .split(/(\s+)/)
         .map((token, tokenIdx) => {
@@ -64,7 +64,8 @@ const AnimatedText = ({
     segments = null,
     className = '',
     stagger = null,
-    delay = 0.08,
+    duration = null,
+    delay = null,
     immediate = false,
 }) => {
     const Component = MOTION_TAGS[as] || motion.p;
@@ -74,17 +75,23 @@ const AnimatedText = ({
         : [{ text: String(text || '') }];
 
     const fullText = resolvedSegments.map((s) => s.text || '').join('');
+    const resolvedDuration = duration !== null ? duration : (immediate ? 0.42 : 0.28);
+    const resolvedDelay = delay !== null ? delay : (immediate ? 0.08 : 0.04);
     const computedStagger =
         stagger !== null
             ? stagger
-            : Math.min(0.022, Math.max(0.005, 0.85 / Math.max(1, fullText.length)));
+            : immediate
+                ? Math.min(0.022, Math.max(0.005, 0.85 / Math.max(1, fullText.length)))
+                : Math.min(0.013, Math.max(0.0025, 0.45 / Math.max(1, fullText.length)));
+
+    const charVariants = createCharVariants(resolvedDuration);
 
     const containerVariants = {
         hidden: {},
         visible: {
             transition: {
                 staggerChildren: computedStagger,
-                delayChildren: delay,
+                delayChildren: resolvedDelay,
             },
         },
     };
@@ -105,7 +112,7 @@ const AnimatedText = ({
                     if (seg.className || seg.underline) {
                         return (
                             <span key={idx} className={seg.className || 'relative inline-block'}>
-                                {renderAnimatedTokens(seg.text, `seg-${idx}`)}
+                                {renderAnimatedTokens(seg.text, `seg-${idx}`, charVariants)}
                                 {seg.underline && (
                                     <motion.span
                                         initial={{ scaleX: 0 }}
@@ -123,7 +130,7 @@ const AnimatedText = ({
                             </span>
                         );
                     }
-                    return <React.Fragment key={idx}>{renderAnimatedTokens(seg.text, `seg-${idx}`)}</React.Fragment>;
+                    return <React.Fragment key={idx}>{renderAnimatedTokens(seg.text, `seg-${idx}`, charVariants)}</React.Fragment>;
                 })}
             </span>
         </Component>
