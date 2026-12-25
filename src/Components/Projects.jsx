@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrash, FaEdit, FaPlus, FaExternalLinkAlt, FaTimes, FaChevronLeft, FaChevronRight, FaTag } from 'react-icons/fa';
+import { FaTrash, FaEdit, FaPlus, FaExternalLinkAlt, FaTimes, FaChevronLeft, FaChevronRight, FaTag, FaPause, FaPlay, FaArrowRight } from 'react-icons/fa';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -36,7 +36,7 @@ const getCachedProjects = () => {
     return [];
 };
 
-const Projects = () => {
+const Projects = ({ isHome = false }) => {
     const initialProjects = getCachedProjects();
     const [projects, setProjects] = useState(initialProjects);
     const [isAdmin, setIsAdmin] = useState(memoryAdminCache ?? false);
@@ -45,6 +45,7 @@ const Projects = () => {
     const [currentImgIndex, setCurrentImgIndex] = useState(0);
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [currentPage, setCurrentPage] = useState(1);
+    const [isMarqueePaused, setIsMarqueePaused] = useState(false);
     const PROJECTS_PER_PAGE = 6;
     const router = useRouter();
 
@@ -178,7 +179,7 @@ const Projects = () => {
     ) : { frontend: [], backend: [], other: [] };
 
     return (
-        <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-slate-50 dark:bg-[#0a0a0a] py-16 transition-colors duration-300">
+        <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-slate-50 dark:bg-[#0a0a0a] py-16 transition-colors duration-300 overflow-hidden">
             {/* Header / Intro */}
             <div className="w-9/12 mx-auto mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
@@ -186,19 +187,30 @@ const Projects = () => {
                         Projects
                     </h1>
                     <p className="text-slate-700 dark:text-[#B4B4B4] mt-10 ml-5 md:ml-10 text-[20px] max-w-2xl leading-relaxed font-light">
-                        Check out my portfolio of top-notch projects that I've delivered to both clients and the community.
-                        I'm more than happy to answer any questions you may have about how we can collaborate.
+                        Check out my portfolio of top-notch projects that I&apos;ve delivered to both clients and the community.
+                        I&apos;m more than happy to answer any questions you may have about how we can collaborate.
                     </p>
                 </div>
 
-                {isAdmin && (
-                    <Link
-                        href="/admin"
-                        className="flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full hover:bg-[#52840a] dark:hover:bg-[#b8dd00] transition-colors shadow-lg shadow-[#65a30d]/10 whitespace-nowrap self-start md:self-end"
-                    >
-                        <FaPlus /> Add New Project
-                    </Link>
-                )}
+                <div className="flex flex-wrap items-center gap-3 self-start md:self-end">
+                    {isHome && (
+                        <Link
+                            href="/projects"
+                            className="flex items-center gap-2 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold px-5 py-3 rounded-full transition-all shadow-sm whitespace-nowrap text-sm"
+                        >
+                            View All Projects <FaArrowRight className="text-xs" />
+                        </Link>
+                    )}
+
+                    {isAdmin && (
+                        <Link
+                            href="/admin"
+                            className="flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full hover:bg-[#52840a] dark:hover:bg-[#b8dd00] transition-colors shadow-lg shadow-[#65a30d]/10 whitespace-nowrap"
+                        >
+                            <FaPlus /> Add New Project
+                        </Link>
+                    )}
+                </div>
             </div>
 
             {/* Category Filter Pills */}
