@@ -182,6 +182,50 @@ const HeroBackground = () => {
                 }}
             />
 
+            {/* Aurora drifting mesh blobs */}
+            <motion.div
+                animate={{
+                    scale: [1, 1.18, 0.96, 1],
+                    x: [0, 40, -25, 0],
+                    y: [0, -30, 25, 0],
+                    opacity: [0.45, 0.75, 0.5, 0.45],
+                }}
+                transition={{ repeat: Infinity, duration: 14, ease: 'easeInOut' }}
+                className="absolute top-[18%] left-[18%] w-[440px] h-[440px] bg-[#65a30d]/10 dark:bg-[#C4F000]/8 rounded-full blur-[130px] -translate-x-1/2 -translate-y-1/2"
+            />
+
+            <motion.div
+                animate={{
+                    scale: [1, 1.14, 1.02, 1],
+                    x: [0, -35, 30, 0],
+                    y: [0, 35, -20, 0],
+                    opacity: [0.35, 0.65, 0.4, 0.35],
+                }}
+                transition={{ repeat: Infinity, duration: 16, ease: 'easeInOut', delay: 1.5 }}
+                className="absolute bottom-[20%] right-[16%] w-[420px] h-[420px] bg-indigo-500/10 dark:bg-indigo-500/10 rounded-full blur-[125px] translate-x-1/2 translate-y-1/2"
+            />
+
+            <motion.div
+                animate={{
+                    scale: [0.95, 1.12, 0.95],
+                    opacity: [0.2, 0.45, 0.2],
+                }}
+                transition={{ repeat: Infinity, duration: 11, ease: 'easeInOut', delay: 0.8 }}
+                className="absolute top-[55%] left-[52%] w-[300px] h-[300px] bg-cyan-500/8 dark:bg-cyan-400/6 rounded-full blur-[110px] -translate-x-1/2 -translate-y-1/2"
+            />
+
+            {/* Subtle rotating orbital rings on the right side */}
+            <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 55, ease: 'linear' }}
+                className="hidden md:block absolute right-[10%] top-[44%] -translate-y-1/2 w-[460px] h-[460px] rounded-full border border-dashed border-slate-300/40 dark:border-[#C4F000]/10"
+            />
+            <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
+                className="hidden md:block absolute right-[12%] top-[44%] -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-slate-300/30 dark:border-cyan-400/10"
+            />
+
             {/* Interactive particle constellation canvas */}
             <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
         </div>
