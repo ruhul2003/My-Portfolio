@@ -115,24 +115,36 @@ const Banner = () => {
 
                     <motion.div 
                         variants={textItemVariants}
-                        className="pt-2 flex justify-center md:justify-start"
+                        className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4"
                     >
                         <motion.a 
                             href="/assets/Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05, backgroundColor: "#b8dd00" }}
+                            whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.98 }}
-                            className="bg-[#D4FF00] text-black font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-[#D4FF00]/10"
+                            className="relative overflow-hidden bg-[#65a30d] dark:bg-[#D4FF00] hover:bg-[#558b0b] dark:hover:bg-[#b8dd00] text-white dark:text-black font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-[#65a30d]/15 dark:shadow-[#D4FF00]/15 group"
                         >
-                            Download CV
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 17V3" />
-                                <path d="m6 11 6 6 6-6" />
-                                <path d="M19 21H5" />
-                            </svg>
+                            <span className="relative z-10 flex items-center gap-2">
+                                Download CV
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M12 17V3" />
+                                    <path d="m6 11 6 6 6-6" />
+                                    <path d="M19 21H5" />
+                                </svg>
+                            </span>
+                        </motion.a>
+
+                        <motion.a
+                            href="#projects"
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="px-6 sm:px-7 py-3 sm:py-4 rounded-full border border-slate-300 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-sm"
+                        >
+                            Explore Projects
+                            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </motion.a>
                     </motion.div>
                 </motion.div>
