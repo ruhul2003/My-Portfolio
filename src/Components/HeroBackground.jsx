@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 
+const CODE_GLYPHS = ['</>', '{ }', '=>', 'const', '01', '[]', '()', '::'];
+
 const HeroBackground = () => {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
@@ -225,6 +227,31 @@ const HeroBackground = () => {
                 transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
                 className="hidden md:block absolute right-[12%] top-[44%] -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-slate-300/30 dark:border-cyan-400/10"
             />
+
+            {/* Floating subtle code glyphs */}
+            {CODE_GLYPHS.map((glyph, index) => {
+                const top = `${12 + ((index * 11) % 68)}%`;
+                const left = `${6 + ((index * 13) % 86)}%`;
+                return (
+                    <motion.span
+                        key={glyph + index}
+                        style={{ top, left }}
+                        animate={{
+                            y: [0, -14, 0],
+                            opacity: [0.14, 0.32, 0.14],
+                        }}
+                        transition={{
+                            repeat: Infinity,
+                            duration: 5 + (index % 4) * 1.4,
+                            delay: index * 0.45,
+                            ease: 'easeInOut',
+                        }}
+                        className="absolute font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-slate-400/50 dark:text-[#C4F000]/20"
+                    >
+                        {glyph}
+                    </motion.span>
+                );
+            })}
 
             {/* Interactive particle constellation canvas */}
             <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
