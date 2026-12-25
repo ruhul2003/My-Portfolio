@@ -15,11 +15,11 @@ import { FaLayerGroup, FaServer, FaTools } from 'react-icons/fa';
 let memoryProjectsCache = null;
 let memoryAdminCache = null;
 
-const getCachedProjects = () => {
+const getCachedProjects = (allowSessionStorage = false) => {
     if (memoryProjectsCache && Array.isArray(memoryProjectsCache) && memoryProjectsCache.length > 0) {
         return memoryProjectsCache;
     }
-    if (typeof window !== 'undefined') {
+    if (allowSessionStorage && typeof window !== 'undefined') {
         try {
             const stored = sessionStorage.getItem('portfolio_projects_cache');
             if (stored) {
@@ -37,7 +37,7 @@ const getCachedProjects = () => {
 };
 
 const Projects = ({ isHome = false }) => {
-    const initialProjects = getCachedProjects();
+    const initialProjects = getCachedProjects(false);
     const [projects, setProjects] = useState(initialProjects);
     const [isAdmin, setIsAdmin] = useState(memoryAdminCache ?? false);
     const [loading, setLoading] = useState(initialProjects.length === 0);
@@ -53,9 +53,9 @@ const Projects = ({ isHome = false }) => {
     useEffect(() => {
         let isMounted = true;
 
-        // If sessionStorage had data on client mount but state was initialized during SSR
+        // Hydrate from sessionStorage after mount so SSR and initial client render match
         if (projects.length === 0) {
-            const cached = getCachedProjects();
+            const cached = getCachedProjects(true);
             if (cached.length > 0 && isMounted) {
                 setProjects(cached);
                 setLoading(false);

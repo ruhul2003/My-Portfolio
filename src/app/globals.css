@@ -253,6 +253,14 @@ html.light ::-webkit-scrollbar-thumb {
   background: rgba(101, 163, 13, 0.4);
 }
 
+/* Custom tech cursor active on desktop fine-pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
 /* Light mode logo inversion for contrast */
 html.light .logo-img {
   filter: invert(1) hue-rotate(180deg) brightness(0.8);

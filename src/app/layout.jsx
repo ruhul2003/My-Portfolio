@@ -13,8 +13,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen flex flex-col bg-[#020617] text-white antialiased transition-colors duration-300">
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-[#020617] text-white antialiased transition-colors duration-300"
+      >
         <ThemeProvider>
           <ScrollProgress />
           <CustomCursor />
