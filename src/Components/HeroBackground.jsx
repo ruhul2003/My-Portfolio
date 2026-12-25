@@ -60,6 +60,7 @@ const HeroBackground = () => {
             const primaryRgb = isDark ? '196, 240, 0' : '101, 163, 13';
             const secondaryRgb = isDark ? '56, 189, 248' : '79, 70, 229';
             const maxDistance = 135;
+            const mouseRadius = 175;
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
@@ -70,6 +71,17 @@ const HeroBackground = () => {
 
                     if (p.x < 0 || p.x > width) p.vx *= -1;
                     if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    if (mouseRef.current.active) {
+                        const dx = mouseRef.current.x - p.x;
+                        const dy = mouseRef.current.y - p.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 10 && dist < mouseRadius) {
+                            const force = (mouseRadius - dist) / mouseRadius;
+                            p.x -= (dx / dist) * force * 0.55;
+                            p.y -= (dy / dist) * force * 0.55;
+                        }
+                    }
                 }
 
                 // Draw node
@@ -94,6 +106,20 @@ const HeroBackground = () => {
                         ctx.stroke();
                     }
                 }
+
+                // Connect cursor to nearby nodes
+                if (mouseRef.current.active) {
+                    const mouseDist = Math.hypot(p.x - mouseRef.current.x, p.y - mouseRef.current.y);
+                    if (mouseDist < mouseRadius) {
+                        const alpha = (1 - mouseDist / mouseRadius) * (isDark ? 0.4 : 0.28);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
+                        ctx.strokeStyle = `rgba(${secondaryRgb}, ${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
             }
 
             if (!prefersReducedMotion) {
@@ -103,8 +129,35 @@ const HeroBackground = () => {
 
         drawFrame();
 
+        const handlePointerMove = (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                mouseRef.current = { x, y, active: true };
+                setSpotlight({
+                    x: (x / rect.width) * 100,
+                    y: (y / rect.height) * 100,
+                    active: true,
+                });
+            } else {
+                mouseRef.current.active = false;
+                setSpotlight((prev) => ({ ...prev, active: false }));
+            }
+        };
+
+        const handlePointerLeave = () => {
+            mouseRef.current.active = false;
+            setSpotlight((prev) => ({ ...prev, active: false }));
+        };
+
+        window.addEventListener('pointermove', handlePointerMove, { passive: true });
+        container.addEventListener('pointerleave', handlePointerLeave);
+
         return () => {
             window.removeEventListener('resize', resize);
+            window.removeEventListener('pointermove', handlePointerMove);
+            container.removeEventListener('pointerleave', handlePointerLeave);
             if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
         };
     }, [isDark]);
@@ -117,6 +170,17 @@ const HeroBackground = () => {
         >
             {/* Architectural radial-masked grid */}
             <div className="absolute inset-0 hero-grid-pattern opacity-60 dark:opacity-45" />
+
+            {/* Interactive cursor spotlight */}
+            <div
+                className="absolute inset-0 transition-opacity duration-500"
+                style={{
+                    opacity: spotlight.active ? 1 : 0,
+                    background: isDark
+                        ? `radial-gradient(520px circle at ${spotlight.x}% ${spotlight.y}%, rgba(196, 240, 0, 0.09), rgba(56, 189, 248, 0.04) 40%, transparent 72%)`
+                        : `radial-gradient(520px circle at ${spotlight.x}% ${spotlight.y}%, rgba(101, 163, 13, 0.1), rgba(79, 70, 229, 0.04) 40%, transparent 72%)`,
+                }}
+            />
 
             {/* Interactive particle constellation canvas */}
             <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
