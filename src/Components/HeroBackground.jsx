@@ -29,13 +29,13 @@ const HeroBackground = () => {
         let particles = [];
 
         const initParticles = () => {
-            const count = Math.min(48, Math.max(22, Math.floor((width * height) / 26000)));
+            const count = Math.min(72, Math.max(36, Math.floor((width * height) / 16000)));
             particles = Array.from({ length: count }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
                 vx: (Math.random() - 0.5) * 0.45,
                 vy: (Math.random() - 0.5) * 0.45,
-                radius: Math.random() * 1.8 + 1.1,
+                radius: Math.random() * 2 + 1.5,
                 accent: Math.random() > 0.35,
             }));
         };
@@ -61,8 +61,8 @@ const HeroBackground = () => {
 
             const primaryRgb = isDark ? '196, 240, 0' : '101, 163, 13';
             const secondaryRgb = isDark ? '56, 189, 248' : '79, 70, 229';
-            const maxDistance = 135;
-            const mouseRadius = 175;
+            const maxDistance = 175;
+            const mouseRadius = 220;
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
@@ -86,12 +86,20 @@ const HeroBackground = () => {
                     }
                 }
 
-                // Draw node
+                // Soft outer halo
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius * 2.2, 0, Math.PI * 2);
+                ctx.fillStyle = p.accent
+                    ? `rgba(${primaryRgb}, ${isDark ? 0.16 : 0.12})`
+                    : `rgba(${secondaryRgb}, ${isDark ? 0.14 : 0.1})`;
+                ctx.fill();
+
+                // Draw node core
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                 ctx.fillStyle = p.accent
-                    ? `rgba(${primaryRgb}, ${isDark ? 0.55 : 0.45})`
-                    : `rgba(${secondaryRgb}, ${isDark ? 0.45 : 0.35})`;
+                    ? `rgba(${primaryRgb}, ${isDark ? 0.85 : 0.72})`
+                    : `rgba(${secondaryRgb}, ${isDark ? 0.78 : 0.65})`;
                 ctx.fill();
 
                 // Connect nearby nodes
@@ -99,12 +107,13 @@ const HeroBackground = () => {
                     const p2 = particles[j];
                     const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
                     if (dist < maxDistance) {
-                        const alpha = (1 - dist / maxDistance) * (isDark ? 0.22 : 0.16);
+                        const alpha = (1 - dist / maxDistance) * (isDark ? 0.55 : 0.42);
+                        const fiberRgb = p.accent && p2.accent ? primaryRgb : secondaryRgb;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${primaryRgb}, ${alpha})`;
-                        ctx.lineWidth = 0.8;
+                        ctx.strokeStyle = `rgba(${fiberRgb}, ${alpha})`;
+                        ctx.lineWidth = 1.25;
                         ctx.stroke();
                     }
                 }
@@ -113,12 +122,12 @@ const HeroBackground = () => {
                 if (mouseRef.current.active) {
                     const mouseDist = Math.hypot(p.x - mouseRef.current.x, p.y - mouseRef.current.y);
                     if (mouseDist < mouseRadius) {
-                        const alpha = (1 - mouseDist / mouseRadius) * (isDark ? 0.4 : 0.28);
+                        const alpha = (1 - mouseDist / mouseRadius) * (isDark ? 0.85 : 0.65);
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
                         ctx.strokeStyle = `rgba(${secondaryRgb}, ${alpha})`;
-                        ctx.lineWidth = 1;
+                        ctx.lineWidth = 1.5;
                         ctx.stroke();
                     }
                 }
