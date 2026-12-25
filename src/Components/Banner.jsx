@@ -166,13 +166,38 @@ const Banner = () => {
                             transition={{ type: "spring", stiffness: 300, damping: 15 }}
                             className="relative group cursor-pointer"
                         >
-                            {/* Glow effect on hover */}
-                            <div className="absolute inset-0 bg-[#C4F000]/10 rounded-[32px] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            {/* Soft gradient aura behind portrait */}
+                            <div className="absolute -inset-2 bg-gradient-to-tr from-[#65a30d]/20 via-cyan-400/15 to-indigo-500/20 dark:from-[#C4F000]/20 dark:via-cyan-400/15 dark:to-indigo-500/20 rounded-[36px] blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
+
                             <img
                                 src={profilePic.src}
                                 alt="Ruhul Amin Profile Picture"
-                                className="w-[240px] sm:w-[280px] md:w-[320px] lg:w-[360px] aspect-4/5 object-cover rounded-[32px] border border-white/10 shadow-2xl relative z-10 transition-colors group-hover:border-[#C4F000]/30"
+                                className="w-[240px] sm:w-[280px] md:w-[320px] lg:w-[360px] aspect-4/5 object-cover rounded-[32px] border border-slate-200 dark:border-white/15 shadow-2xl relative z-10 transition-colors group-hover:border-[#65a30d]/50 dark:group-hover:border-[#C4F000]/40"
                             />
+
+                            {/* Floating experience micro-badge */}
+                            <motion.div
+                                animate={{ y: [0, 5, 0] }}
+                                transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+                                className="hidden sm:flex items-center gap-2 absolute -bottom-4 -left-6 z-20 px-4 py-2 rounded-2xl bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200 dark:border-zinc-700/80 shadow-xl"
+                            >
+                                <span className="text-lg font-extrabold text-[#65a30d] dark:text-[#C4F000]">2+</span>
+                                <span className="text-[11px] leading-tight font-semibold text-slate-700 dark:text-zinc-300">
+                                    Years<br />Experience
+                                </span>
+                            </motion.div>
+
+                            {/* Floating role micro-badge */}
+                            <motion.div
+                                animate={{ y: [0, -5, 0] }}
+                                transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.6 }}
+                                className="hidden sm:flex items-center gap-1.5 absolute -top-3 -right-4 z-20 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200 dark:border-zinc-700/80 shadow-xl"
+                            >
+                                <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span className="text-[11px] font-bold tracking-wide text-slate-800 dark:text-zinc-200">
+                                    Full-Stack
+                                </span>
+                            </motion.div>
                         </motion.div>
                     </motion.div>
                 </motion.div>
