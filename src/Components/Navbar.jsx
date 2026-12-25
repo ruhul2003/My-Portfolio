@@ -173,7 +173,7 @@ const Navbar = () => {
                     ) : (
                         <Link
                             href="/admin/login"
-                            className="ml-2 text-xs font-semibold text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:bg-gray-800 transition-all duration-200"
+                            className="wave-btn ml-2 text-xs font-semibold text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:bg-gray-800 transition-all duration-200"
                         >
                             Login
                         </Link>

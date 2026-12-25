@@ -312,7 +312,7 @@ const Projects = ({ isHome = false }) => {
                     {isHome && (
                         <Link
                             href="/projects"
-                            className="flex items-center gap-2 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold px-5 py-3 rounded-full transition-all shadow-sm whitespace-nowrap text-sm"
+                            className="wave-btn flex items-center gap-2 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold px-5 py-3 rounded-full transition-all shadow-sm whitespace-nowrap text-sm"
                         >
                             View All Projects <FaArrowRight className="text-xs" />
                         </Link>
@@ -321,7 +321,7 @@ const Projects = ({ isHome = false }) => {
                     {isAdmin && (
                         <Link
                             href="/admin"
-                            className="flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full hover:bg-[#52840a] dark:hover:bg-[#b8dd00] transition-colors shadow-lg shadow-[#65a30d]/10 whitespace-nowrap"
+                            className="wave-btn wave-btn-solid flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full hover:bg-[#52840a] dark:hover:bg-[#b8dd00] transition-colors shadow-lg shadow-[#65a30d]/10 whitespace-nowrap"
                         >
                             <FaPlus /> Add New Project
                         </Link>

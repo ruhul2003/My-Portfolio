@@ -31,7 +31,7 @@ const Footer = () => {
 
                 {/* Button */}
                 <Link href="/contact" className="mt-8">
-                    <button className='px-8 py-3.5 bg-[#C4F000] hover:bg-[#b8dd00] text-black font-bold rounded-full flex items-center gap-2.5 transition-all hover:scale-105 shadow-lg shadow-[#C4F000]/5 cursor-pointer text-sm'>
+                    <button className='wave-btn-solid px-8 py-3.5 bg-[#C4F000] hover:bg-[#b8dd00] text-black font-bold rounded-full flex items-center gap-2.5 transition-all hover:scale-105 shadow-lg shadow-[#C4F000]/5 cursor-pointer text-sm'>
                         <IoIosChatboxes className="text-lg" /> Let&apos;s Connect
                     </button>
                 </Link>
