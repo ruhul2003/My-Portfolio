@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaEdit, FaTrash, FaPlus, FaAward, FaCertificate, FaExternalLinkAlt, FaBriefcase, FaGraduationCap } from 'react-icons/fa';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import AnimatedText from '@/Components/AnimatedText';
 
 const Education = () => {
     const [timelineItems, setTimelineItems] = useState([]);
@@ -114,12 +115,17 @@ const Education = () => {
             <div className='py-20 bg-white/55 dark:bg-zinc-950/35 w-full border-y border-slate-200 dark:border-zinc-900/80 backdrop-blur-xs'>
                 <div className='w-9/12 mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6'>
                     <div>
-                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-[#B3B3B3] tracking-tight">
-                            Education & Experience
-                        </h1>
-                        <p className='text-slate-700 dark:text-[#B4B4B4] mt-5 text-base md:text-lg max-w-2xl font-light leading-relaxed'>
-                            Established history of success in design and development, consistently delivering valuable insights and driving significant results.
-                        </p>
+                        <AnimatedText
+                            as="h1"
+                            text="Education & Experience"
+                            className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-[#B3B3B3] tracking-tight"
+                        />
+                        <AnimatedText
+                            as="p"
+                            text="Established history of success in design and development, consistently delivering valuable insights and driving significant results."
+                            delay={0.12}
+                            className='text-slate-700 dark:text-[#B4B4B4] mt-5 text-base md:text-lg max-w-2xl font-light leading-relaxed'
+                        />
                     </div>
 
                     {isAdmin && (
@@ -144,9 +150,11 @@ const Education = () => {
             {/* main Cards Grid Section */}
             <div className="bg-transparent text-slate-900 dark:text-white mt-20 pb-20 px-6 md:px-12 lg:px-20 border-b border-slate-200 dark:border-zinc-900/60">
                 <div className="max-w-6xl mx-auto">
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight">
-                        Experience & Timeline
-                    </h2>
+                    <AnimatedText
+                        as="h2"
+                        text="Experience & Timeline"
+                        className="text-2xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight"
+                    />
 
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-20">
@@ -190,17 +198,25 @@ const Education = () => {
                                                     </div>
                                                 </div>
 
-                                                <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mt-4 group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300">
-                                                    {item.company}
-                                                </h3>
+                                                <AnimatedText
+                                                    as="h3"
+                                                    text={item.company}
+                                                    className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mt-4 group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300"
+                                                />
 
-                                                <p className="text-xs font-semibold text-slate-600 dark:text-zinc-400 mt-1">
-                                                    {item.role}
-                                                </p>
+                                                <AnimatedText
+                                                    as="p"
+                                                    text={item.role}
+                                                    delay={0.08}
+                                                    className="text-xs font-semibold text-slate-600 dark:text-zinc-400 mt-1"
+                                                />
 
-                                                <p className="mt-3.5 text-slate-700 dark:text-gray-400 leading-relaxed text-xs font-light">
-                                                    {item.description}
-                                                </p>
+                                                <AnimatedText
+                                                    as="p"
+                                                    text={item.description}
+                                                    delay={0.12}
+                                                    className="mt-3.5 text-slate-700 dark:text-gray-400 leading-relaxed text-xs font-light"
+                                                />
                                             </div>
 
                                             {/* Admin Controls */}
@@ -234,9 +250,11 @@ const Education = () => {
             {/* Certifications & Awards Section */}
             <div className="mt-20 px-6 md:px-12 lg:px-20 pb-20">
                 <div className="max-w-6xl mx-auto">
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight flex items-center gap-3">
-                        Certifications & Awards
-                    </h2>
+                    <AnimatedText
+                        as="h2"
+                        text="Certifications & Awards"
+                        className="text-2xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight flex items-center gap-3"
+                    />
 
                     {loading ? (
                         <div className="flex justify-center py-10">
@@ -273,9 +291,11 @@ const Education = () => {
                                                 <span className="text-xs text-slate-500 dark:text-gray-500 font-semibold">{cert.year}</span>
                                             </div>
 
-                                            <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mt-4 group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300">
-                                                {cert.title}
-                                            </h3>
+                                            <AnimatedText
+                                                as="h3"
+                                                text={cert.title}
+                                                className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mt-4 group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300"
+                                            />
 
                                             <p className="text-xs font-medium text-slate-600 dark:text-gray-400 mt-1">
                                                 Issued by <span className="font-semibold text-slate-900 dark:text-gray-300">{cert.issuer}</span>

@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import TechBadge from '@/Components/TechBadge';
 import TechIcon from '@/Components/TechIcon';
+import AnimatedText from '@/Components/AnimatedText';
 import { categorizeLegacyTechnologies } from '@/lib/techStackRegistry';
 import { FaLayerGroup, FaServer, FaTools } from 'react-icons/fa';
 
@@ -299,13 +300,17 @@ const Projects = ({ isHome = false }) => {
             {/* Header / Intro */}
             <div className="w-9/12 mx-auto mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
-                    <h1 className="text-4xl md:text-6xl lg:text-[80px] font-extrabold text-slate-900 dark:text-[#B3B3B3] tracking-tight">
-                        Projects
-                    </h1>
-                    <p className="text-slate-700 dark:text-[#B4B4B4] mt-10 ml-5 md:ml-10 text-[20px] max-w-2xl leading-relaxed font-light">
-                        Check out my portfolio of top-notch projects that I&apos;ve delivered to both clients and the community.
-                        I&apos;m more than happy to answer any questions you may have about how we can collaborate.
-                    </p>
+                    <AnimatedText
+                        as="h1"
+                        text="Projects"
+                        className="text-4xl md:text-6xl lg:text-[80px] font-extrabold text-slate-900 dark:text-[#B3B3B3] tracking-tight"
+                    />
+                    <AnimatedText
+                        as="p"
+                        text="Check out my portfolio of top-notch projects that I've delivered to both clients and the community. I'm more than happy to answer any questions you may have about how we can collaborate."
+                        delay={0.12}
+                        className="text-slate-700 dark:text-[#B4B4B4] mt-10 ml-5 md:ml-10 text-[20px] max-w-2xl leading-relaxed font-light"
+                    />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 self-start md:self-end">

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { TbBrandAirtable } from "react-icons/tb";
 import { SiCssdesignawards } from "react-icons/si";
 import { FaDatabase } from "react-icons/fa";
+import AnimatedText from '@/Components/AnimatedText';
 
 const Services = () => {
     // Grid animation variants
@@ -54,12 +55,17 @@ const Services = () => {
         <div className="w-9/12 mb-10 mx-auto">
             <div className='py-25 w-full'>
                 <div className='w-full mx-auto'>
-                    <h1 className="text-4xl md:text-6xl lg:text-[80px] font-bold text-slate-900 dark:text-[#B3B3B3] tracking-tight">
-                        Services
-                    </h1>
-                    <p className='text-slate-700 dark:text-[#B4B4B4] mt-10 ml-5 md:ml-10 text-[20px] max-w-2xl font-light leading-relaxed'>
-                        My Services Pave the Way for Exceptional Experiences, Where Quality and Commitment Define Every Interaction.
-                    </p>
+                    <AnimatedText
+                        as="h1"
+                        text="Services"
+                        className="text-4xl md:text-6xl lg:text-[80px] font-bold text-slate-900 dark:text-[#B3B3B3] tracking-tight"
+                    />
+                    <AnimatedText
+                        as="p"
+                        text="My Services Pave the Way for Exceptional Experiences, Where Quality and Commitment Define Every Interaction."
+                        delay={0.12}
+                        className='text-slate-700 dark:text-[#B4B4B4] mt-10 ml-5 md:ml-10 text-[20px] max-w-2xl font-light leading-relaxed'
+                    />
                 </div>
             </div>
 
@@ -95,12 +101,17 @@ const Services = () => {
                                 <div className="p-3 bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl inline-block transition-colors group-hover:border-[#65a30d]/30 dark:group-hover:border-[#D4FF00]/30">
                                     <Icon className='w-[38px] h-[38px] text-[#65a30d] dark:text-[#D4FF00]' />
                                 </div>
-                                <h2 className='text-[22px] mt-6 text-slate-900 dark:text-white font-bold group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300'>
-                                    {service.title}
-                                </h2>
-                                <p className='text-[15px] mt-3 text-slate-700 dark:text-gray-400 font-light leading-relaxed line-clamp-3'>
-                                    {service.description}
-                                </p>
+                                <AnimatedText
+                                    as="h2"
+                                    text={service.title}
+                                    className='text-[22px] mt-6 text-slate-900 dark:text-white font-bold group-hover:text-[#65a30d] dark:group-hover:text-[#D4FF00] transition-colors duration-300'
+                                />
+                                <AnimatedText
+                                    as="p"
+                                    text={service.description}
+                                    delay={0.1}
+                                    className='text-[15px] mt-3 text-slate-700 dark:text-gray-400 font-light leading-relaxed line-clamp-3'
+                                />
                             </div>
                         </motion.div>
                     );

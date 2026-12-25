@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaEnvelope, FaMapMarkerAlt, FaCalendarCheck, FaPaperPlane, FaLinkedin, FaGithub, FaTwitter, FaCheckCircle, FaSpinner } from 'react-icons/fa';
+import AnimatedText from '@/Components/AnimatedText';
 
 const Contact = () => {
     const [name, setName] = useState('');
@@ -68,15 +69,23 @@ const Contact = () => {
             <div className="w-10/12 sm:w-9/12 max-w-7xl mx-auto relative z-10">
                 {/* Intro / Header */}
                 <div className="mb-16 md:mb-20">
-                    <span className="text-[#65a30d] dark:text-[#C4F000] text-xs sm:text-sm font-bold tracking-[0.25em] uppercase block mb-3">
-                        GET IN TOUCH
-                    </span>
-                    <h1 className="text-4xl md:text-6xl lg:text-[75px] font-extrabold text-slate-900 dark:text-[#B3B3B3] tracking-tight leading-none">
-                        Say Hello !
-                    </h1>
-                    <p className="text-slate-700 dark:text-gray-400 mt-6 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
-                        Have a project in mind, an opportunity to discuss, or just want to say hi? Fill out the form or reach out directly—I'd love to connect with you.
-                    </p>
+                    <AnimatedText
+                        as="span"
+                        text="GET IN TOUCH"
+                        className="text-[#65a30d] dark:text-[#C4F000] text-xs sm:text-sm font-bold tracking-[0.25em] uppercase block mb-3"
+                    />
+                    <AnimatedText
+                        as="h1"
+                        text="Say Hello !"
+                        delay={0.08}
+                        className="text-4xl md:text-6xl lg:text-[75px] font-extrabold text-slate-900 dark:text-[#B3B3B3] tracking-tight leading-none"
+                    />
+                    <AnimatedText
+                        as="p"
+                        text="Have a project in mind, an opportunity to discuss, or just want to say hi? Fill out the form or reach out directly—I'd love to connect with you."
+                        delay={0.14}
+                        className="text-slate-700 dark:text-gray-400 mt-6 text-base sm:text-lg max-w-2xl font-light leading-relaxed"
+                    />
                 </div>
 
                 {/* Grid Split */}

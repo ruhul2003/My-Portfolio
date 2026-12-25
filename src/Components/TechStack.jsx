@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import AnimatedText from '@/Components/AnimatedText';
 import { TbBrandJavascript } from "react-icons/tb";
 import { FaPython } from "react-icons/fa";
 import { FaJava } from "react-icons/fa";
@@ -51,14 +52,17 @@ const TechStack = () => {
             <div className='relative z-10'>
                 {/* Header Section */}
                 <div className="text-center mb-20">
-                    <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter mb-4">
-                        <span className="text-[#C4F000]">
-                            Tech Stack
-                        </span>
-                    </h1>
-                    <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-                        A curated collection of modern technologies and tools I leverage to build exceptional digital experiences
-                    </p>
+                    <AnimatedText
+                        as="h1"
+                        text="Tech Stack"
+                        className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter mb-4 text-[#65a30d] dark:text-[#C4F000]"
+                    />
+                    <AnimatedText
+                        as="p"
+                        text="A curated collection of modern technologies and tools I leverage to build exceptional digital experiences"
+                        delay={0.12}
+                        className="text-slate-600 dark:text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
+                    />
                 </div>
 
                 {/* Tech Grid */}
@@ -142,9 +146,11 @@ const TechStack = () => {
                 {/* Footer accent */}
                 <div className="mt-20 text-center">
                     <div className="inline-block px-6 py-3 rounded-full bg-linear-to-r from-[#C4F000]/10 to-emerald-500/10 border border-[#C4F000]/30">
-                        <p className="text-[#C4F000] text-sm font-semibold tracking-wide">
-                            Always learning & evolving
-                        </p>
+                        <AnimatedText
+                            as="p"
+                            text="Always learning & evolving"
+                            className="text-[#65a30d] dark:text-[#C4F000] text-sm font-semibold tracking-wide"
+                        />
                     </div>
                 </div>
             </div>

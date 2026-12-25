@@ -1,6 +1,7 @@
 import React from 'react';
 import { IoIosChatboxes } from "react-icons/io";
 import Link from 'next/link';
+import AnimatedText from '@/Components/AnimatedText';
 
 const Footer = () => {
     return (
@@ -20,14 +21,23 @@ const Footer = () => {
                 </span>
 
                 {/* Heading */}
-                <h2 className='text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-2xl'>
-                    Ready to <span className="text-[#C4F000] font-medium">kickstart</span> your next project?
-                </h2>
+                <AnimatedText
+                    as="h2"
+                    segments={[
+                        { text: 'Ready to ' },
+                        { text: 'kickstart', className: 'text-[#C4F000] font-medium' },
+                        { text: ' your next project?' },
+                    ]}
+                    className='text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-2xl'
+                />
 
                 {/* Description */}
-                <p className='text-sm sm:text-base text-gray-400 mt-4 max-w-xl font-light leading-relaxed'>
-                    Reach out and let&apos;s make it happen. I am available for freelance work, full-time engineering roles, and consulting to push limits and build premium interfaces.
-                </p>
+                <AnimatedText
+                    as="p"
+                    text="Reach out and let's make it happen. I am available for freelance work, full-time engineering roles, and consulting to push limits and build premium interfaces."
+                    delay={0.12}
+                    className='text-sm sm:text-base text-gray-400 mt-4 max-w-xl font-light leading-relaxed'
+                />
 
                 {/* Button */}
                 <Link href="/contact" className="mt-8">

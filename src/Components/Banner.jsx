@@ -3,63 +3,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import HeroBackground from '@/Components/HeroBackground';
+import AnimatedText from '@/Components/AnimatedText';
 import profilePic from "../assets/portfolio_pp.jpg";
 
 const HEADING_PREFIX = "I am ";
 const HEADING_HIGHLIGHT = "Web Developer";
 const HEADING_SUFFIX = ", indie maker, and digital nomad living on the internet.";
-
-const headingContainerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.022,
-            delayChildren: 0.12,
-        },
-    },
-};
-
-const charVariants = {
-    hidden: {
-        opacity: 0,
-        y: 10,
-        filter: "blur(6px)",
-    },
-    visible: {
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
-        transition: {
-            duration: 0.42,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
-};
-
-const renderAnimatedWords = (text, keyPrefix) =>
-    text.split(/(\s+)/).map((token, tokenIdx) => {
-        if (/^\s+$/.test(token)) {
-            return (
-                <motion.span key={`${keyPrefix}-space-${tokenIdx}`} variants={charVariants}>
-                    {token}
-                </motion.span>
-            );
-        }
-
-        return (
-            <span key={`${keyPrefix}-word-${tokenIdx}`} className="inline-block whitespace-nowrap">
-                {Array.from(token).map((char, charIdx) => (
-                    <motion.span
-                        key={`${keyPrefix}-char-${tokenIdx}-${charIdx}`}
-                        variants={charVariants}
-                        className="inline-block"
-                    >
-                        {char}
-                    </motion.span>
-                ))}
-            </span>
-        );
-    });
+const SUBTITLE_TEXT = "Hi, I'm Ruhul Amin — I'm a full stack Web developer with 2+ years of experience focusing on app interfaces.";
 
 const Banner = () => {
     // Parent stagger variants
@@ -146,34 +96,31 @@ const Banner = () => {
                         </span>
                     </motion.div>
 
-                    <motion.h1
-                        variants={headingContainerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        aria-label={`${HEADING_PREFIX}${HEADING_HIGHLIGHT}${HEADING_SUFFIX}`}
+                    <AnimatedText
+                        as="h1"
+                        immediate
+                        delay={0.12}
+                        stagger={0.022}
+                        segments={[
+                            { text: HEADING_PREFIX },
+                            {
+                                text: HEADING_HIGHLIGHT,
+                                className: "relative inline-block text-slate-900 dark:text-white font-semibold",
+                                underline: true,
+                                underlineDelay: 0.55,
+                            },
+                            { text: HEADING_SUFFIX },
+                        ]}
                         className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-slate-600 dark:text-gray-400"
-                    >
-                        <span aria-hidden="true">
-                            {renderAnimatedWords(HEADING_PREFIX, 'prefix')}
-                            <span className="relative inline-block text-slate-900 dark:text-white font-semibold">
-                                {renderAnimatedWords(HEADING_HIGHLIGHT, 'highlight')}
-                                <motion.span
-                                    initial={{ scaleX: 0 }}
-                                    animate={{ scaleX: 1 }}
-                                    transition={{ duration: 0.75, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                                    className="absolute -bottom-1 left-0 w-full h-[3px] origin-left rounded-full bg-gradient-to-r from-[#65a30d] via-[#C4F000] to-cyan-400"
-                                />
-                            </span>
-                            {renderAnimatedWords(HEADING_SUFFIX, 'suffix')}
-                        </span>
-                    </motion.h1>
+                    />
 
-                    <motion.p 
-                        variants={textItemVariants}
+                    <AnimatedText
+                        as="p"
+                        immediate
+                        delay={0.45}
+                        text={SUBTITLE_TEXT}
                         className="text-slate-600 dark:text-gray-400 text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto md:mx-0 leading-relaxed"
-                    >
-                        Hi, I&apos;m Ruhul Amin — I&apos;m a full stack Web developer with 2+ years of experience focusing on app interfaces.
-                    </motion.p>
+                    />
 
                     <motion.div 
                         variants={textItemVariants}

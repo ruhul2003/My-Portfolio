@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
+import AnimatedText from '@/Components/AnimatedText';
 
 const defaultData = {
     shortIntro: "With over 2 years of dedicated focus on developing web applications that achieve business goals, I have established myself as a trusted professional in the industry.",
@@ -132,14 +133,20 @@ const About = () => {
             <div className="absolute left-0 bottom-1/4 w-[300px] h-[300px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Heading */}
-            <h1 className="text-4xl md:text-6xl lg:text-[80px] font-extrabold text-slate-900 dark:text-[#B3B3B3] text-center md:text-left tracking-tight">
-                About Me
-            </h1>
+            <AnimatedText
+                as="h1"
+                text="About Me"
+                className="text-4xl md:text-6xl lg:text-[80px] font-extrabold text-slate-900 dark:text-[#B3B3B3] text-center md:text-left tracking-tight"
+            />
 
             {/* Short Intro */}
-            <p className="text-slate-700 dark:text-[#B4B4B4] mt-8 text-[18px] md:text-[20px] max-w-3xl mx-auto md:mx-0 leading-relaxed font-light">
-                {aboutData.shortIntro}
-            </p>
+            <AnimatedText
+                as="p"
+                key={aboutData.shortIntro}
+                text={aboutData.shortIntro}
+                delay={0.12}
+                className="text-slate-700 dark:text-[#B4B4B4] mt-8 text-[18px] md:text-[20px] max-w-3xl mx-auto md:mx-0 leading-relaxed font-light"
+            />
 
             {/* Counters - Staggered entrance and Hover lift */}
             <motion.div 
@@ -175,13 +182,21 @@ const About = () => {
                     transition={{ type: "spring", stiffness: 60, damping: 15 }}
                     className="lg:col-span-5 space-y-6"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-[42px] leading-tight font-light text-slate-900 dark:text-white tracking-tight">
-                        {aboutData.bioHeadingPrefix && `${aboutData.bioHeadingPrefix} `}
-                        {aboutData.bioHeadingHighlight && (
-                            <span className="text-[#65a30d] dark:text-[#D4FF00] font-medium">{aboutData.bioHeadingHighlight}</span>
-                        )}
-                        {aboutData.bioHeadingSuffix && ` ${aboutData.bioHeadingSuffix}`}
-                    </h2>
+                    <AnimatedText
+                        as="h2"
+                        key={`${aboutData.bioHeadingPrefix}-${aboutData.bioHeadingHighlight}-${aboutData.bioHeadingSuffix}`}
+                        segments={[
+                            ...(aboutData.bioHeadingPrefix ? [{ text: `${aboutData.bioHeadingPrefix} ` }] : []),
+                            ...(aboutData.bioHeadingHighlight
+                                ? [{
+                                    text: aboutData.bioHeadingHighlight,
+                                    className: "text-[#65a30d] dark:text-[#D4FF00] font-medium",
+                                }]
+                                : []),
+                            ...(aboutData.bioHeadingSuffix ? [{ text: ` ${aboutData.bioHeadingSuffix}` }] : []),
+                        ]}
+                        className="text-3xl sm:text-4xl md:text-[42px] leading-tight font-light text-slate-900 dark:text-white tracking-tight"
+                    />
                     <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: 80 }}
@@ -200,7 +215,7 @@ const About = () => {
                     className="lg:col-span-7 space-y-6 text-slate-700 dark:text-gray-400 font-light leading-relaxed text-[16px] text-left"
                 >
                     {aboutData.bioParagraphs?.map((para, index) => (
-                        <p key={index}>{para}</p>
+                        <AnimatedText key={`${index}-${para.slice(0, 20)}`} as="p" text={para} delay={index * 0.1} />
                     ))}
                 </motion.div>
             </div>
@@ -208,15 +223,11 @@ const About = () => {
             {/* Core Principles Section */}
             {aboutData.principles && aboutData.principles.length > 0 && (
                 <div className="mt-24 border-t border-slate-300 dark:border-zinc-900 pt-16">
-                    <motion.h3 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
+                    <AnimatedText
+                        as="h3"
+                        text="My Focus & Core Principles"
                         className="text-2xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight"
-                    >
-                        My Focus & Core Principles
-                    </motion.h3>
+                    />
 
                     <motion.div 
                         variants={containerVariants}
@@ -232,8 +243,17 @@ const About = () => {
                                 whileHover={{ y: -6 }}
                                 className="glass-card p-6 rounded-2xl"
                             >
-                                <h4 className="text-[#65a30d] dark:text-[#C4F000] font-bold text-lg tracking-tight">{p.title}</h4>
-                                <p className="text-sm text-slate-700 dark:text-gray-400 mt-3 font-light leading-relaxed">{p.desc}</p>
+                                <AnimatedText
+                                    as="h4"
+                                    text={p.title}
+                                    className="text-[#65a30d] dark:text-[#C4F000] font-bold text-lg tracking-tight"
+                                />
+                                <AnimatedText
+                                    as="p"
+                                    text={p.desc}
+                                    delay={0.1}
+                                    className="text-sm text-slate-700 dark:text-gray-400 mt-3 font-light leading-relaxed"
+                                />
                             </motion.div>
                         ))}
                     </motion.div>
