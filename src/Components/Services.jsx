@@ -83,7 +83,7 @@ const Services = () => {
                                 boxShadow: "0 20px 40px -15px rgba(101, 163, 13, 0.12)"
                             }}
                             transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                            className='relative overflow-hidden bg-white dark:bg-zinc-950 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800/40 cursor-pointer flex flex-col justify-between h-72 group shadow-sm transition-colors duration-300'
+                            className='glass-card relative overflow-hidden p-8 rounded-2xl cursor-pointer flex flex-col justify-between h-72 group'
                         >
                             {/* Top gradient accent on hover */}
                             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#65a30d] dark:via-[#C4F000] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
