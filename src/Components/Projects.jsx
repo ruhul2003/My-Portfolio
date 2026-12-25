@@ -178,6 +178,15 @@ const Projects = ({ isHome = false }) => {
             : categorizeLegacyTechnologies(selectedProject.technologies || [])
     ) : { frontend: [], backend: [], other: [] };
 
+    // Ensure enough items for seamless right-to-left marquee on home page
+    const marqueeBase = React.useMemo(() => {
+        if (!filteredProjects.length) return [];
+        const repeats = Math.max(1, Math.ceil(4 / filteredProjects.length));
+        return Array.from({ length: repeats }, () => filteredProjects).flat();
+    }, [filteredProjects]);
+
+    const marqueeDurationSeconds = Math.max(26, marqueeBase.length * 7);
+
     const renderProjectCard = (project, cardKey, isMarqueeCard = false) => {
         const allTech = (project.technologies && project.technologies.length > 0)
             ? project.technologies
@@ -374,6 +383,47 @@ const Projects = ({ isHome = false }) => {
                 ) : filteredProjects.length === 0 ? (
                     <div className="text-center py-20 text-slate-500 dark:text-gray-500">
                         <p className="text-xl">No projects found in this category.</p>
+                    </div>
+                ) : isHome ? (
+                    <div className="space-y-6">
+                        {/* Marquee controls bar */}
+                        <div className="flex items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-400">
+                            <span className="inline-flex items-center gap-2">
+                                <span className={`w-2 h-2 rounded-full ${isMarqueePaused ? 'bg-amber-400' : 'bg-[#65a30d] dark:bg-[#C4F000] animate-pulse'}`} />
+                                {isMarqueePaused ? 'Showcase paused' : 'Gliding right to left • Hover any project to pause'}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setIsMarqueePaused((prev) => !prev)}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-[#65a30d] dark:hover:border-[#C4F000] transition-colors cursor-pointer font-semibold"
+                            >
+                                {isMarqueePaused ? <><FaPlay className="text-[10px]" /> Resume</> : <><FaPause className="text-[10px]" /> Pause</>}
+                            </button>
+                        </div>
+
+                        {/* Smooth Right-to-Left Marquee Track */}
+                        <div className="relative -mx-4 sm:-mx-8 px-4 sm:px-8 overflow-hidden marquee-mask-edges py-3">
+                            <div
+                                className="animate-projects-marquee flex gap-6 w-max"
+                                style={{
+                                    animationDuration: `${marqueeDurationSeconds}s`,
+                                    animationPlayState: isMarqueePaused ? 'paused' : undefined,
+                                }}
+                            >
+                                {/* Track Half 1 */}
+                                <div className="flex gap-6 shrink-0">
+                                    {marqueeBase.map((project, idx) =>
+                                        renderProjectCard(project, `marquee-a-${project._id}-${idx}`, true)
+                                    )}
+                                </div>
+                                {/* Track Half 2 (identical duplicate for seamless infinite loop) */}
+                                <div className="flex gap-6 shrink-0" aria-hidden="true">
+                                    {marqueeBase.map((project, idx) =>
+                                        renderProjectCard(project, `marquee-b-${project._id}-${idx}`, true)
+                                    )}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 ) : (
                     <>
