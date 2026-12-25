@@ -209,38 +209,38 @@ const Banner = () => {
                 variants={marqueeVariants}
                 initial="hidden"
                 animate="visible"
-                className="absolute bottom-0 left-0 w-full bg-zinc-950/40 border-t border-zinc-900/60 py-5 overflow-hidden backdrop-blur-xs select-none"
+                className="absolute bottom-0 left-0 w-full bg-white/70 dark:bg-zinc-950/40 border-t border-slate-200 dark:border-zinc-900/60 py-5 overflow-hidden backdrop-blur-xs select-none"
             >
-                <div className="animate-marquee flex gap-16 text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-zinc-500">
+                <div className="animate-marquee flex gap-16 text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-slate-500 dark:text-zinc-500">
                     {/* Half 1 */}
                     <div className="flex gap-16 shrink-0 items-center">
                         <span>Full Stack Web Developer</span>
-                        <span className="text-[#C4F000]">•</span>
-                        <span>Next.js & React Expert</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
+                        <span>Next.js &amp; React Expert</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>UI/UX Designer</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Node.js Backend Specialist</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Clean Code Architect</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Framer Motion Animations</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                     </div>
                     {/* Half 2 (identical duplicate) */}
                     <div className="flex gap-16 shrink-0 items-center">
                         <span>Full Stack Web Developer</span>
-                        <span className="text-[#C4F000]">•</span>
-                        <span>Next.js & React Expert</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
+                        <span>Next.js &amp; React Expert</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>UI/UX Designer</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Node.js Backend Specialist</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Clean Code Architect</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                         <span>Framer Motion Animations</span>
-                        <span className="text-[#C4F000]">•</span>
+                        <span className="text-[#65a30d] dark:text-[#C4F000]">•</span>
                     </div>
                 </div>
             </motion.div>
