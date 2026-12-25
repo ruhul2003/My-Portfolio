@@ -17,7 +17,7 @@ export default function Home() {
         </AnimatedSection>
 
         <AnimatedSection direction="up" delay={0.1}>
-          <Projects />
+          <Projects isHome />
         </AnimatedSection>
 
         <AnimatedSection direction="left" delay={0.1}>
