@@ -12,6 +12,7 @@ import ThemeToggle from '@/Components/ThemeToggle';
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const pathname = usePathname();
     const router = useRouter();
 
@@ -28,6 +29,14 @@ const Navbar = () => {
         };
         checkAuth();
     }, [pathname]);
+
+    // Track scroll position for subtle header elevation
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 16);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     // Helper function to check active route
     const isActive = (path) => {
@@ -50,9 +59,13 @@ const Navbar = () => {
     };
 
     return (
-        <header className="w-full fixed top-0 left-0 z-50 
-                           bg-[#020617]/70 
-                           backdrop-blur-sm">
+        <header
+            className={`w-full fixed top-0 left-0 z-50 backdrop-blur-md transition-all duration-300 ${
+                scrolled
+                    ? 'bg-[#020617]/88 border-b border-white/10 shadow-lg shadow-black/20'
+                    : 'bg-[#020617]/70'
+            }`}
+        >
 
             <nav className="w-11/12 md:w-9/12 mx-auto py-5 flex justify-between items-center text-white">
 
