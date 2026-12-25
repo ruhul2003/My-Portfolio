@@ -83,8 +83,14 @@ const Services = () => {
                                 boxShadow: "0 20px 40px -15px rgba(101, 163, 13, 0.12)"
                             }}
                             transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                            className='bg-white dark:bg-zinc-950 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800/40 cursor-pointer flex flex-col justify-between h-72 group shadow-sm transition-colors duration-300'
+                            className='relative overflow-hidden bg-white dark:bg-zinc-950 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800/40 cursor-pointer flex flex-col justify-between h-72 group shadow-sm transition-colors duration-300'
                         >
+                            {/* Top gradient accent on hover */}
+                            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#65a30d] dark:via-[#C4F000] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            {/* Editorial index watermark */}
+                            <span className="absolute top-5 right-6 font-mono text-4xl font-black text-slate-200/80 dark:text-zinc-800/70 group-hover:text-[#65a30d]/25 dark:group-hover:text-[#C4F000]/20 transition-colors select-none pointer-events-none">
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
                             <div>
                                 <div className="p-3 bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl inline-block transition-colors group-hover:border-[#65a30d]/30 dark:group-hover:border-[#D4FF00]/30">
                                     <Icon className='w-[38px] h-[38px] text-[#65a30d] dark:text-[#D4FF00]' />
