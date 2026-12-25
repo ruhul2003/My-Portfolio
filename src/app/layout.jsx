@@ -10,6 +10,10 @@ import { ThemeProvider } from '@/context/ThemeContext';
 export const metadata = {
   title: 'Ruhul Amin - Web Developer Portfolio',
   description: 'Personal web development portfolio of Ruhul Amin, featuring dynamic designs and client projects.',
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({ children }) {
