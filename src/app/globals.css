@@ -261,13 +261,24 @@ html.light ::-webkit-scrollbar-thumb {
   }
 }
 
-/* Liquid wave hover effect for buttons and CTA links */
+/* Wave-only hover effect for buttons and CTA links (no hover transition) */
+@keyframes button-wave-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-120px); }
+}
+
+@keyframes button-wave-right {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120px); }
+}
+
 @layer components {
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave),
   .wave-btn {
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    transition: none !important;
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::before,
@@ -276,85 +287,51 @@ html.light ::-webkit-scrollbar-thumb {
   .wave-btn::after {
     content: "";
     position: absolute;
-    left: 50%;
-    width: 220%;
-    min-width: 220px;
-    aspect-ratio: 1;
+    bottom: 0;
+    width: calc(100% + 120px);
     pointer-events: none;
     z-index: -1;
     opacity: 0;
+    background-repeat: repeat-x;
+    background-size: 120px 100%;
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::before,
   .wave-btn::before {
-    top: 112%;
-    border-radius: 42% 46% 40% 44%;
-    background: linear-gradient(
-      135deg,
-      rgba(196, 240, 0, 0.34),
-      rgba(34, 211, 238, 0.24)
-    );
-    transform: translate(-50%, 0) rotate(0deg);
-    transition:
-      top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s ease;
+    left: 0;
+    height: 82%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%236366f1' fill-opacity='0.45'/%3E%3C/svg%3E");
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::after,
   .wave-btn::after {
-    top: 120%;
-    border-radius: 45% 40% 46% 41%;
-    background: rgba(56, 189, 248, 0.22);
-    transform: translate(-50%, 0) rotate(-35deg);
-    transition:
-      top 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
-      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
-      opacity 0.3s ease;
-  }
-
-  html.light button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::before,
-  html.light .wave-btn::before {
-    background: linear-gradient(
-      135deg,
-      rgba(101, 163, 13, 0.24),
-      rgba(8, 145, 178, 0.18)
-    );
-  }
-
-  html.light button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::after,
-  html.light .wave-btn::after {
-    background: rgba(8, 145, 178, 0.16);
+    left: -120px;
+    height: 70%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%2306b6d4' fill-opacity='0.42'/%3E%3C/svg%3E");
   }
 
   .wave-btn-solid::before {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.42),
-      rgba(34, 211, 238, 0.28)
-    ) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%234f46e5' fill-opacity='0.45'/%3E%3C/svg%3E") !important;
   }
 
   .wave-btn-solid::after {
-    background: rgba(255, 255, 255, 0.24) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%230891b2' fill-opacity='0.42'/%3E%3C/svg%3E") !important;
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):hover::before,
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):focus-visible::before,
   .wave-btn:hover::before,
   .wave-btn:focus-visible::before {
-    top: -65%;
     opacity: 1;
-    transform: translate(-50%, 0) rotate(165deg);
+    animation: button-wave-left 1.3s linear infinite;
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):hover::after,
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):focus-visible::after,
   .wave-btn:hover::after,
   .wave-btn:focus-visible::after {
-    top: -55%;
     opacity: 1;
-    transform: translate(-50%, 0) rotate(-155deg);
+    animation: button-wave-right 1.75s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

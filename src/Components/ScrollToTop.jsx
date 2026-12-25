@@ -56,10 +56,9 @@ export default function ScrollToTop() {
         >
           <motion.button
             onClick={scrollToTop}
-            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Scroll to top"
-            className="relative w-14 h-14 rounded-full flex items-center justify-center bg-zinc-900/90 dark:bg-zinc-900/90 light:bg-white backdrop-blur-md border border-zinc-800/80 dark:border-zinc-800/80 light:border-slate-300 text-[#C4F000] dark:text-[#C4F000] light:text-[#65a30d] shadow-xl hover:shadow-[#C4F000]/20 cursor-pointer group transition-colors"
+            className="relative w-14 h-14 rounded-full flex items-center justify-center bg-zinc-900/90 dark:bg-zinc-900/90 light:bg-white backdrop-blur-md border border-zinc-800/80 dark:border-zinc-800/80 light:border-slate-300 text-[#C4F000] dark:text-[#C4F000] light:text-[#65a30d] shadow-xl cursor-pointer group"
           >
             {/* SVG Progress Ring */}
             <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 52 52">

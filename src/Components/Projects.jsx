@@ -312,7 +312,7 @@ const Projects = ({ isHome = false }) => {
                     {isHome && (
                         <Link
                             href="/projects"
-                            className="wave-btn flex items-center gap-2 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold px-5 py-3 rounded-full transition-all shadow-sm whitespace-nowrap text-sm"
+                            className="wave-btn flex items-center gap-2 border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 font-semibold px-5 py-3 rounded-full shadow-sm whitespace-nowrap text-sm"
                         >
                             View All Projects <FaArrowRight className="text-xs" />
                         </Link>
@@ -321,7 +321,7 @@ const Projects = ({ isHome = false }) => {
                     {isAdmin && (
                         <Link
                             href="/admin"
-                            className="wave-btn wave-btn-solid flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full hover:bg-[#52840a] dark:hover:bg-[#b8dd00] transition-colors shadow-lg shadow-[#65a30d]/10 whitespace-nowrap"
+                            className="wave-btn wave-btn-solid flex items-center gap-2 bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold px-6 py-3 rounded-full shadow-lg shadow-[#65a30d]/10 whitespace-nowrap"
                         >
                             <FaPlus /> Add New Project
                         </Link>
@@ -336,10 +336,10 @@ const Projects = ({ isHome = false }) => {
                         <button
                             key={cat}
                             onClick={() => { setSelectedCategory(cat); setCurrentPage(1); }}
-                            className={`px-5 py-2 rounded-full font-bold transition-all text-xs sm:text-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                            className={`px-5 py-2 rounded-full font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                                 selectedCategory === cat
-                                    ? 'text-white bg-[#65a30d] dark:text-black dark:bg-[#C4F000] shadow-lg shadow-[#65a30d]/20 scale-105'
-                                    : 'text-slate-700 bg-white border border-slate-300 dark:text-gray-400 dark:bg-zinc-900 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-zinc-700'
+                                    ? 'wave-btn-solid text-white bg-[#65a30d] dark:text-black dark:bg-[#C4F000] shadow-lg shadow-[#65a30d]/20 scale-105'
+                                    : 'text-slate-700 bg-white border border-slate-300 dark:text-gray-400 dark:bg-zinc-900 dark:border-zinc-800'
                             }`}
                         >
                             <FaTag className={`text-[10px] ${selectedCategory === cat ? 'text-white dark:text-black' : 'text-[#65a30d] dark:text-[#C4F000]'}`} />
@@ -395,7 +395,7 @@ const Projects = ({ isHome = false }) => {
                             <button
                                 type="button"
                                 onClick={() => setIsMarqueePaused((prev) => !prev)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-[#65a30d] dark:hover:border-[#C4F000] transition-colors cursor-pointer font-semibold"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 cursor-pointer font-semibold"
                             >
                                 {isMarqueePaused ? <><FaPlay className="text-[10px]" /> Resume</> : <><FaPause className="text-[10px]" /> Pause</>}
                             </button>

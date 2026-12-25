@@ -260,9 +260,8 @@ const Contact = () => {
                             <motion.button
                                 type="submit"
                                 disabled={status === 'sending'}
-                                whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="wave-btn-solid w-full bg-[#65a30d] dark:bg-[#C4F000] hover:bg-[#52840a] dark:hover:bg-[#b8dd00] text-white dark:text-black font-bold py-4 px-8 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-[#65a30d]/10 dark:shadow-[#C4F000]/10 disabled:opacity-50 cursor-pointer"
+                                className="wave-btn-solid w-full bg-[#65a30d] dark:bg-[#C4F000] text-white dark:text-black font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 shadow-lg shadow-[#65a30d]/10 dark:shadow-[#C4F000]/10 disabled:opacity-50 cursor-pointer"
                             >
                                 {status === 'sending' ? (
                                     <>

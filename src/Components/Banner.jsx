@@ -183,9 +183,8 @@ const Banner = () => {
                             href="/assets/Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.98 }}
-                            className="wave-btn wave-btn-solid relative overflow-hidden bg-[#65a30d] dark:bg-[#D4FF00] hover:bg-[#558b0b] dark:hover:bg-[#b8dd00] text-white dark:text-black font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-[#65a30d]/15 dark:shadow-[#D4FF00]/15 group"
+                            className="wave-btn wave-btn-solid relative overflow-hidden bg-[#65a30d] dark:bg-[#D4FF00] text-white dark:text-black font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full flex items-center gap-2 cursor-pointer shadow-lg shadow-[#65a30d]/15 dark:shadow-[#D4FF00]/15 group"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 Download CV
@@ -201,12 +200,11 @@ const Banner = () => {
 
                         <motion.a
                             href="#projects"
-                            whileHover={{ scale: 1.04 }}
                             whileTap={{ scale: 0.98 }}
-                            className="wave-btn px-6 sm:px-7 py-3 sm:py-4 rounded-full border border-slate-300 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md text-slate-800 dark:text-zinc-200 hover:border-[#65a30d] dark:hover:border-[#C4F000] hover:text-[#65a30d] dark:hover:text-[#C4F000] font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-sm group"
+                            className="wave-btn px-6 sm:px-7 py-3 sm:py-4 rounded-full border border-slate-300 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md text-slate-800 dark:text-zinc-200 font-semibold flex items-center gap-2 cursor-pointer shadow-sm group"
                         >
                             Explore Projects
-                            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            <span>→</span>
                         </motion.a>
                     </motion.div>
                 </motion.div>

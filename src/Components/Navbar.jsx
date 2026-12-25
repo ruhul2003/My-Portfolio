@@ -166,14 +166,14 @@ const Navbar = () => {
                     {isAdmin ? (
                         <button
                             onClick={handleLogout}
-                            className="ml-2 text-xs font-semibold text-red-400 hover:text-red-300 border border-red-400/30 px-3 py-1 rounded bg-red-950/20 hover:bg-red-950/40 transition-all duration-200"
+                            className="ml-2 text-xs font-semibold text-red-400 border border-red-400/30 px-3 py-1 rounded bg-red-950/20 cursor-pointer"
                         >
                             Logout
                         </button>
                     ) : (
                         <Link
                             href="/admin/login"
-                            className="wave-btn ml-2 text-xs font-semibold text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:bg-gray-800 transition-all duration-200"
+                            className="wave-btn ml-2 text-xs font-semibold text-gray-400 border border-gray-600 px-3 py-1 rounded cursor-pointer"
                         >
                             Login
                         </Link>
