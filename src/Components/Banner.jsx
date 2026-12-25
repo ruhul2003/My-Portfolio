@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import HeroBackground from '@/Components/HeroBackground';
 import profilePic from "../assets/portfolio_pp.jpg";
 
 const Banner = () => {
@@ -62,19 +63,9 @@ const Banner = () => {
     };
 
     return (
-        <section className="min-h-[calc(100vh-80px)] overflow-hidden w-full flex items-center text-white px-6 sm:px-12 md:px-20 pb-28 md:pb-24 relative">
-            
-            {/* Animated slow-pulsing background glows */}
-            <motion.div 
-                animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-                className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#C4F000]/4 rounded-full blur-[130px] pointer-events-none -translate-x-1/2 -translate-y-1/2"
-            ></motion.div>
-            <motion.div 
-                animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.6, 0.4] }}
-                transition={{ repeat: Infinity, duration: 8, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-500/4 rounded-full blur-[110px] pointer-events-none translate-x-1/2 translate-y-1/2"
-            ></motion.div>
+        <section className="min-h-[calc(100vh-80px)] overflow-hidden w-full flex items-center text-slate-900 dark:text-white px-6 sm:px-12 md:px-20 pb-28 md:pb-24 relative">
+            {/* Creative interactive background */}
+            <HeroBackground />
 
             <div className="max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 relative z-10">
 
@@ -95,9 +86,9 @@ const Banner = () => {
 
                     <motion.p 
                         variants={textItemVariants}
-                        className="text-gray-500 text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto md:mx-0 leading-relaxed"
+                        className="text-slate-600 dark:text-gray-400 text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto md:mx-0 leading-relaxed"
                     >
-                        Hi, I'm Ruhul Amin — I'm a full stack Web developer with 2+ years of experience focusing on app interfaces.
+                        Hi, I&apos;m Ruhul Amin — I&apos;m a full stack Web developer with 2+ years of experience focusing on app interfaces.
                     </motion.p>
 
                     <motion.div 
