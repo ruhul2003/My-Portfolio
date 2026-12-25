@@ -261,17 +261,7 @@ html.light ::-webkit-scrollbar-thumb {
   }
 }
 
-/* Wave-only hover effect for buttons and CTA links (no hover transition) */
-@keyframes button-wave-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-120px); }
-}
-
-@keyframes button-wave-right {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(120px); }
-}
-
+/* Broad liquid wave fill on button hover (no button transform/color transition) */
 @layer components {
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave),
   .wave-btn {
@@ -287,51 +277,73 @@ html.light ::-webkit-scrollbar-thumb {
   .wave-btn::after {
     content: "";
     position: absolute;
+    left: 0;
     bottom: 0;
-    width: calc(100% + 120px);
+    width: 200%;
+    height: 165%;
     pointer-events: none;
     z-index: -1;
-    opacity: 0;
-    background-repeat: repeat-x;
-    background-size: 120px 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
 
+  /* Primary broad gentle wave fill (deep indigo/cyan for dark mode) */
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::before,
   .wave-btn::before {
-    left: 0;
-    height: 82%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%236366f1' fill-opacity='0.45'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 0, 100 18 T 200 18 L 200 100 L 0 100 Z' fill='%234f46e5' fill-opacity='0.88'/%3E%3C/svg%3E");
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Secondary soft cyan wave layer */
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::after,
   .wave-btn::after {
-    left: -120px;
-    height: 70%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%2306b6d4' fill-opacity='0.42'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 4, 100 20 T 200 20 L 200 100 L 0 100 Z' fill='%230891b2' fill-opacity='0.45'/%3E%3C/svg%3E");
+    transform: translate3d(-50%, 100%, 0);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
   }
 
+  /* Light mode contrast for standard/outline buttons */
+  html.light button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::before,
+  html.light .wave-btn::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 0, 100 18 T 200 18 L 200 100 L 0 100 Z' fill='%2338bdf8' fill-opacity='0.36'/%3E%3C/svg%3E");
+  }
+
+  html.light button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave)::after,
+  html.light .wave-btn::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 4, 100 20 T 200 20 L 200 100 L 0 100 Z' fill='%236366f1' fill-opacity='0.22'/%3E%3C/svg%3E");
+  }
+
+  /* Solid lime CTA buttons in dark mode (black text): bright sky-cyan wave fill */
   .wave-btn-solid::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%234f46e5' fill-opacity='0.45'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 0, 100 18 T 200 18 L 200 100 L 0 100 Z' fill='%2322d3ee' fill-opacity='0.95'/%3E%3C/svg%3E") !important;
   }
 
   .wave-btn-solid::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q 15 4, 30 14 T 60 14 T 90 14 T 120 14 L 120 40 L 0 40 Z' fill='%230891b2' fill-opacity='0.42'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 4, 100 20 T 200 20 L 200 100 L 0 100 Z' fill='%2338bdf8' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
+  }
+
+  /* Solid green CTA buttons in light mode (white text): deep indigo wave fill */
+  html.light .wave-btn-solid::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 0, 100 18 T 200 18 L 200 100 L 0 100 Z' fill='%234f46e5' fill-opacity='0.95'/%3E%3C/svg%3E") !important;
+  }
+
+  html.light .wave-btn-solid::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 50 4, 100 20 T 200 20 L 200 100 L 0 100 Z' fill='%230891b2' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):hover::before,
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):focus-visible::before,
   .wave-btn:hover::before,
   .wave-btn:focus-visible::before {
-    opacity: 1;
-    animation: button-wave-left 1.3s linear infinite;
+    transform: translate3d(-50%, 8%, 0);
   }
 
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):hover::after,
   button:not(:disabled):not(.absolute):not(.fixed):not(.no-wave):focus-visible::after,
   .wave-btn:hover::after,
   .wave-btn:focus-visible::after {
-    opacity: 1;
-    animation: button-wave-right 1.75s linear infinite;
+    transform: translate3d(0%, 8%, 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
