@@ -78,10 +78,10 @@ const TechStack = () => {
                                     {/* Card Container */}
                                     <div
                                         className={`
-                                            relative h-32 sm:h-40 rounded-2xl bg-linear-to-br from-gray-900 to-gray-800 
-                                            border border-gray-700/50 overflow-hidden
+                                            relative h-32 sm:h-40 rounded-2xl bg-white dark:bg-linear-to-br dark:from-gray-900 dark:to-gray-800 
+                                            border border-slate-200 dark:border-gray-700/50 overflow-hidden shadow-sm
                                             transition-all duration-500 ease-out
-                                            ${isHovered ? 'border-[#C4F000]/50 shadow-2xl shadow-[#C4F000]/20 -translate-y-2' : 'hover:border-gray-600'}
+                                            ${isHovered ? 'border-[#65a30d]/60 dark:border-[#C4F000]/50 shadow-2xl shadow-[#65a30d]/15 dark:shadow-[#C4F000]/20 -translate-y-2' : 'hover:border-slate-300 dark:hover:border-gray-600'}
                                             flex flex-col items-center justify-center gap-3
                                             backdrop-blur-sm
                                         `}
@@ -89,7 +89,7 @@ const TechStack = () => {
                                         {/* Gradient overlay on hover */}
                                         <div
                                             className={`
-                                                absolute inset-0 bg-linear-to-b from-[#C4F000]/10 to-transparent
+                                                absolute inset-0 bg-linear-to-b from-[#65a30d]/10 dark:from-[#C4F000]/10 to-transparent
                                                 transition-opacity duration-500
                                                 ${isHovered ? 'opacity-100' : 'opacity-0'}
                                             `}
@@ -99,7 +99,7 @@ const TechStack = () => {
                                         <div className='relative z-10'>
                                             <div
                                                 className={`
-                                                    text-5xl sm:text-6xl transition-all duration-500 ease-out
+                                                    text-5xl sm:text-6xl text-slate-800 dark:text-white transition-all duration-500 ease-out
                                                     ${isHovered ? 'scale-125 drop-shadow-lg' : 'scale-100'}
                                                 `}
                                                 style={{
@@ -115,8 +115,8 @@ const TechStack = () => {
                                             className={`
                                                 text-xs sm:text-sm font-semibold transition-all duration-500 relative z-10
                                                 ${isHovered 
-                                                    ? 'text-[#C4F000] text-base sm:text-base' 
-                                                    : 'text-gray-300 text-xs sm:text-sm'
+                                                    ? 'text-[#65a30d] dark:text-[#C4F000] text-base sm:text-base' 
+                                                    : 'text-slate-700 dark:text-gray-300 text-xs sm:text-sm'
                                                 }
                                             `}
                                         >
