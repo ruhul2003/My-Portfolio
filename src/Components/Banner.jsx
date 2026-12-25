@@ -76,6 +76,20 @@ const Banner = () => {
                     animate="visible"
                     className="w-full md:w-[65%] space-y-6 text-center md:text-left"
                 >
+                    {/* Live status pill */}
+                    <motion.div
+                        variants={textItemVariants}
+                        className="flex justify-center md:justify-start"
+                    >
+                        <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white/80 dark:bg-zinc-900/70 border border-slate-200 dark:border-zinc-800 backdrop-blur-md text-slate-700 dark:text-zinc-300 shadow-sm">
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#65a30d] dark:bg-[#C4F000] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#65a30d] dark:bg-[#C4F000]"></span>
+                            </span>
+                            Available for freelance &amp; full-stack projects
+                        </span>
+                    </motion.div>
+
                     <motion.h1 
                         variants={textItemVariants}
                         className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-gray-400"
