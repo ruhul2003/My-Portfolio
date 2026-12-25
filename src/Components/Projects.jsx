@@ -178,6 +178,113 @@ const Projects = ({ isHome = false }) => {
             : categorizeLegacyTechnologies(selectedProject.technologies || [])
     ) : { frontend: [], backend: [], other: [] };
 
+    const renderProjectCard = (project, cardKey, isMarqueeCard = false) => {
+        const allTech = (project.technologies && project.technologies.length > 0)
+            ? project.technologies
+            : [
+                ...(project.techStack?.frontend || []),
+                ...(project.techStack?.backend || []),
+                ...(project.techStack?.other || []),
+            ];
+
+        return (
+            <motion.div
+                key={cardKey}
+                layout={!isMarqueeCard}
+                initial={isMarqueeCard ? false : { opacity: 0, scale: 0.95 }}
+                animate={isMarqueeCard ? undefined : { opacity: 1, scale: 1 }}
+                exit={isMarqueeCard ? undefined : { opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                onClick={() => {
+                    setSelectedProject(project);
+                    setCurrentImgIndex(0);
+                }}
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-md dark:shadow-xl border border-slate-200 dark:border-zinc-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-[#65a30d]/40 dark:hover:border-[#C4F000]/40 flex flex-col justify-between ${
+                    isMarqueeCard ? 'w-[300px] sm:w-[340px] md:w-[370px] shrink-0' : ''
+                }`}
+            >
+                <div>
+                    {/* Image Container */}
+                    <div className="relative aspect-video overflow-hidden bg-slate-950 dark:bg-black flex items-center justify-center">
+                        <Image
+                            src={project.images && project.images[0] ? (project.images[0].url || project.images[0]) : "/assets/p1.png"}
+                            alt={project.title}
+                            width={1000}
+                            height={563}
+                            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        />
+
+                        {/* Category Badge */}
+                        <div className="absolute top-3 left-3 z-20">
+                            <span className="bg-white/95 dark:bg-black/80 backdrop-blur-md border border-slate-200/90 dark:border-zinc-700/80 text-[#65a30d] dark:text-[#C4F000] font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1.5">
+                                <FaTag className="text-[9px]" /> {project.category || 'Other'}
+                            </span>
+                        </div>
+
+                        {/* Hover Overlay */}
+                        <div className="absolute inset-0 bg-linear-to-b from-transparent via-slate-900/30 to-slate-900/80 dark:via-black/30 dark:to-black/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-4 pointer-events-none">
+                            <span className="text-white dark:text-[#C4F000] font-semibold text-xs tracking-wider uppercase">View Project Details →</span>
+                        </div>
+
+                        {/* Admin Action Buttons */}
+                        {isAdmin && (
+                            <div className="absolute top-3 right-3 flex gap-1.5 z-20">
+                                <button
+                                    onClick={(e) => handleEditRedirect(project._id, e)}
+                                    className="p-2 bg-blue-600 hover:bg-blue-500 text-white rounded-full transition-all duration-200 hover:scale-110 shadow-sm"
+                                    title="Edit Project"
+                                >
+                                    <FaEdit className="text-xs" />
+                                </button>
+                                <button
+                                    onClick={(e) => handleDelete(project._id, e)}
+                                    className="p-2 bg-red-600 hover:bg-red-500 text-white rounded-full transition-all duration-200 hover:scale-110 shadow-sm"
+                                    title="Delete Project"
+                                >
+                                    <FaTrash className="text-xs" />
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-5">
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-colors line-clamp-1">
+                            {project.title}
+                        </h3>
+                        <p className="text-slate-600 dark:text-[#B4B4B4] text-xs sm:text-[13px] leading-relaxed mb-4 line-clamp-2">
+                            {project.description}
+                        </p>
+
+                        {/* Technologies tags with small icons */}
+                        {allTech && allTech.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                                {allTech.slice(0, 4).map((tech, idx) => (
+                                    <TechBadge key={idx} name={tech} size="xs" />
+                                ))}
+                                {allTech.length > 4 && (
+                                    <span className="text-[10px] bg-slate-100 dark:bg-zinc-800/60 text-slate-600 dark:text-gray-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-zinc-700/50 font-medium">
+                                        +{allTech.length - 4}
+                                    </span>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Card Footer */}
+                <div className="px-5 pb-5 pt-0">
+                    <div className="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-gray-300 group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-colors">
+                            Explore Details
+                        </span>
+                        <span className="text-sm text-slate-500 dark:text-gray-400 group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </div>
+                </div>
+            </motion.div>
+        );
+    };
+
     return (
         <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-slate-50 dark:bg-[#0a0a0a] py-16 transition-colors duration-300 overflow-hidden">
             {/* Header / Intro */}
@@ -275,110 +382,7 @@ const Projects = ({ isHome = false }) => {
                             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                         >
                             <AnimatePresence mode="popLayout">
-                            {paginatedProjects.map((project) => (
-                                <motion.div
-                                    key={project._id}
-                                    layout
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.95 }}
-                                    transition={{ duration: 0.4 }}
-                                    onClick={() => {
-                                        setSelectedProject(project);
-                                        setCurrentImgIndex(0);
-                                    }}
-                                    className="group relative cursor-pointer overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-md dark:shadow-xl border border-slate-200 dark:border-zinc-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-slate-300 dark:hover:border-zinc-700 flex flex-col justify-between"
-                                >
-                                    <div>
-                                        {/* Image Container */}
-                                        <div className="relative aspect-video overflow-hidden bg-slate-950 dark:bg-black flex items-center justify-center">
-                                            <Image
-                                                src={project.images && project.images[0] ? (project.images[0].url || project.images[0]) : "/assets/p1.png"}
-                                                alt={project.title}
-                                                width={1000}
-                                                height={563}
-                                                className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                                            />
-
-                                            {/* Category Badge */}
-                                            <div className="absolute top-3 left-3 z-20">
-                                                <span className="bg-white/95 dark:bg-black/80 backdrop-blur-md border border-slate-200/90 dark:border-zinc-700/80 text-[#65a30d] dark:text-[#C4F000] font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1.5">
-                                                    <FaTag className="text-[9px]" /> {project.category || 'Other'}
-                                                </span>
-                                            </div>
-
-                                            {/* Hover Overlay */}
-                                            <div className="absolute inset-0 bg-linear-to-b from-transparent via-slate-900/30 to-slate-900/80 dark:via-black/30 dark:to-black/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-4 pointer-events-none">
-                                                <span className="text-white dark:text-[#C4F000] font-semibold text-xs tracking-wider uppercase">View Project Details →</span>
-                                            </div>
-
-                                            {/* Admin Action Buttons */}
-                                            {isAdmin && (
-                                                <div className="absolute top-3 right-3 flex gap-1.5 z-20">
-                                                    <button
-                                                        onClick={(e) => handleEditRedirect(project._id, e)}
-                                                        className="p-2 bg-blue-600 hover:bg-blue-500 text-white rounded-full transition-all duration-200 hover:scale-110 shadow-sm"
-                                                        title="Edit Project"
-                                                    >
-                                                        <FaEdit className="text-xs" />
-                                                    </button>
-                                                    <button
-                                                        onClick={(e) => handleDelete(project._id, e)}
-                                                        className="p-2 bg-red-600 hover:bg-red-500 text-white rounded-full transition-all duration-200 hover:scale-110 shadow-sm"
-                                                        title="Delete Project"
-                                                    >
-                                                        <FaTrash className="text-xs" />
-                                                    </button>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {/* Content */}
-                                        <div className="p-5">
-                                            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-colors line-clamp-1">
-                                                {project.title}
-                                            </h3>
-                                            <p className="text-slate-600 dark:text-[#B4B4B4] text-xs sm:text-[13px] leading-relaxed mb-4 line-clamp-2">
-                                                {project.description}
-                                            </p>
-
-                                            {/* Technologies tags with small icons */}
-                                            {(() => {
-                                                const allTech = (project.technologies && project.technologies.length > 0)
-                                                    ? project.technologies
-                                                    : [
-                                                        ...(project.techStack?.frontend || []),
-                                                        ...(project.techStack?.backend || []),
-                                                        ...(project.techStack?.other || []),
-                                                    ];
-                                                if (!allTech || allTech.length === 0) return null;
-                                                return (
-                                                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                                                        {allTech.slice(0, 4).map((tech, idx) => (
-                                                            <TechBadge key={idx} name={tech} size="xs" />
-                                                        ))}
-                                                        {allTech.length > 4 && (
-                                                            <span className="text-[10px] bg-slate-100 dark:bg-zinc-800/60 text-slate-600 dark:text-gray-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-zinc-700/50 font-medium">
-                                                                +{allTech.length - 4}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })()}
-                                        </div>
-                                    </div>
-
-                                    {/* Card Footer */}
-                                    <div className="px-5 pb-5 pt-0">
-                                        <div className="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-gray-300 group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-colors">
-                                                Explore Details
-                                            </span>
-                                            <span className="text-sm text-slate-500 dark:text-gray-400 group-hover:text-[#65a30d] dark:group-hover:text-[#C4F000] transition-transform duration-300 group-hover:translate-x-1">→</span>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            ))}
+                            {paginatedProjects.map((project) => renderProjectCard(project, project._id, false))}
                             </AnimatePresence>
                         </motion.div>
 
