@@ -92,9 +92,17 @@ const Banner = () => {
 
                     <motion.h1 
                         variants={textItemVariants}
-                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-gray-400"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-slate-600 dark:text-gray-400"
                     >
-                        I am <span className="text-white font-medium">Web Developer</span>,  
+                        I am <span className="relative inline-block text-slate-900 dark:text-white font-semibold">
+                            Web Developer
+                            <motion.span
+                                initial={{ scaleX: 0 }}
+                                animate={{ scaleX: 1 }}
+                                transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
+                                className="absolute -bottom-1 left-0 w-full h-[3px] origin-left rounded-full bg-gradient-to-r from-[#65a30d] via-[#C4F000] to-cyan-400"
+                            />
+                        </span>,{' '}
                         indie maker, and digital nomad living on the internet.
                     </motion.h1>
 
