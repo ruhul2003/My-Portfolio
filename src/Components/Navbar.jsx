@@ -4,10 +4,19 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { FaFacebook, FaLinkedin, FaGithub } from "react-icons/fa";
 import { RiInstagramFill } from "react-icons/ri";
 import { HiMenu, HiX } from "react-icons/hi";
 import ThemeToggle from '@/Components/ThemeToggle';
+
+const NAV_LINKS = [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/services', label: 'Services' },
+    { href: '/contact', label: 'Contact' },
+];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -80,56 +89,32 @@ const Navbar = () => {
                             className="object-contain w-full h-full logo-img"
                         />
                     </div>
-
                 </Link>
 
                 {/* Desktop Menu */}
                 <ul className="hidden md:flex gap-8 text-[16px] items-center">
-                    <li>
-                        <Link
-                            href="/"
-                            className={`hover:text-[#C4F000] cursor-pointer transition-colors 
-                                ${isActive('/') ? 'text-[#C4F000]' : ''}`}
-                        >
-                            Home
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href="/about"
-                            className={`hover:text-[#C4F000] cursor-pointer transition-colors 
-                                ${isActive('/about') ? 'text-[#C4F000]' : ''}`}
-                        >
-                            About
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href="/projects"
-                            className={`hover:text-[#C4F000] cursor-pointer transition-colors 
-                                ${isActive('/projects') ? 'text-[#C4F000]' : ''}`}
-                        >
-                            Projects
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href="/services"
-                            className={`hover:text-[#C4F000] cursor-pointer transition-colors 
-                                ${isActive('/services') ? 'text-[#C4F000]' : ''}`}
-                        >
-                            Services
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href="/contact"
-                            className={`hover:text-[#C4F000] cursor-pointer transition-colors 
-                                ${isActive('/contact') ? 'text-[#C4F000]' : ''}`}
-                        >
-                            Contact
-                        </Link>
-                    </li>
+                    {NAV_LINKS.map((item) => {
+                        const active = isActive(item.href);
+                        return (
+                            <li key={item.href} className="relative py-1">
+                                <Link
+                                    href={item.href}
+                                    className={`hover:text-[#C4F000] cursor-pointer transition-colors ${
+                                        active ? 'text-[#C4F000] font-medium' : ''
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                                {active && (
+                                    <motion.span
+                                        layoutId="navbar-active-indicator"
+                                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                        className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full bg-[#65a30d] dark:bg-[#C4F000]"
+                                    />
+                                )}
+                            </li>
+                        );
+                    })}
                     {isAdmin && (
                         <li>
                             <Link
