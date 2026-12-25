@@ -186,6 +186,23 @@ html, body {
   animation: projects-marquee 32s linear infinite;
 }
 
+.animate-projects-marquee:hover,
+.animate-projects-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+.marquee-mask-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-projects-marquee,
+  .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
 /* Light mode logo inversion for contrast */
 html.light .logo-img {
   filter: invert(1) hue-rotate(180deg) brightness(0.8);
