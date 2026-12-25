@@ -83,7 +83,7 @@ html.light header nav {
 }
 
 html.light footer {
-  background-color: rgba(241, 245, 249, 0.95) !important;
+  background-color: rgba(241, 245, 249, 0.55) !important;
   border-top: 1px solid #e2e8f0 !important;
   color: #334155 !important;
 }

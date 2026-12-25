@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 const Footer = () => {
     return (
-        <footer className='w-full bg-[#020617] px-4 sm:px-6 lg:px-8 py-12 border-t border-zinc-900/60 relative overflow-hidden'>
+        <footer className='w-full bg-[#020617]/50 backdrop-blur-xs px-4 sm:px-6 lg:px-8 py-12 border-t border-zinc-900/60 relative z-10 overflow-hidden'>
             {/* Ambient Background decoration */}
             <div className="absolute left-1/2 bottom-0 w-[400px] h-[200px] bg-[#C4F000]/2 rounded-full blur-[100px] -translate-x-1/2 pointer-events-none"></div>
 

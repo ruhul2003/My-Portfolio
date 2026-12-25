@@ -105,13 +105,13 @@ const Education = () => {
     };
 
     return (
-        <div className="w-full bg-slate-50 dark:bg-[#020617] py-10 relative transition-colors duration-300">
+        <div className="w-full bg-transparent py-10 relative transition-colors duration-300">
             {/* Ambient Background decoration */}
             <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#65a30d]/5 dark:bg-[#C4F000]/3 rounded-full blur-[140px] pointer-events-none"></div>
             <div className="absolute left-0 bottom-1/4 w-[400px] h-[400px] bg-purple-500/5 dark:bg-purple-500/3 rounded-full blur-[140px] pointer-events-none"></div>
 
             {/* Header */}
-            <div className='py-20 bg-white/80 dark:bg-zinc-950/40 w-full border-y border-slate-200 dark:border-zinc-900/80 backdrop-blur-sm'>
+            <div className='py-20 bg-white/55 dark:bg-zinc-950/35 w-full border-y border-slate-200 dark:border-zinc-900/80 backdrop-blur-xs'>
                 <div className='w-9/12 mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6'>
                     <div>
                         <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-[#B3B3B3] tracking-tight">

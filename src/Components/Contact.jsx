@@ -60,7 +60,7 @@ const Contact = () => {
     };
 
     return (
-        <section className="min-h-screen w-full bg-slate-50 dark:bg-[#0a0a0a] py-20 relative overflow-hidden transition-colors duration-300">
+        <section className="min-h-screen w-full bg-transparent py-20 relative overflow-hidden transition-colors duration-300">
             {/* Ambient Background glows */}
             <div className="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-[#65a30d]/5 dark:bg-[#C4F000]/3 rounded-full blur-[120px] pointer-events-none -translate-x-1/2 -translate-y-1/2"></div>
             <div className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-indigo-500/5 dark:bg-indigo-500/3 rounded-full blur-[100px] pointer-events-none translate-x-1/2 translate-y-1/2"></div>

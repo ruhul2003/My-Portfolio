@@ -295,7 +295,7 @@ const Projects = ({ isHome = false }) => {
     };
 
     return (
-        <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-slate-50 dark:bg-[#0a0a0a] py-16 transition-colors duration-300 overflow-hidden">
+        <div id="projects" className="min-h-screen w-full mt-20 mx-auto bg-transparent py-16 transition-colors duration-300 overflow-hidden">
             {/* Header / Intro */}
             <div className="w-9/12 mx-auto mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
