@@ -1,11 +1,77 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import HeroBackground from '@/Components/HeroBackground';
 import profilePic from "../assets/portfolio_pp.jpg";
 
+const HEADING_PREFIX = "I am ";
+const HEADING_HIGHLIGHT = "Web Developer";
+const HEADING_SUFFIX = ", indie maker, and digital nomad living on the internet.";
+const TOTAL_HEADING_CHARS = HEADING_PREFIX.length + HEADING_HIGHLIGHT.length + HEADING_SUFFIX.length;
+
 const Banner = () => {
+    const [typedCount, setTypedCount] = useState(0);
+
+    useEffect(() => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            setTypedCount(TOTAL_HEADING_CHARS);
+            return;
+        }
+
+        setTypedCount(0);
+        let rafId = null;
+        let startTime = null;
+        const startDelayMs = 180;
+        const msPerChar = 24;
+
+        const step = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime - startDelayMs;
+            if (elapsed > 0) {
+                const nextCount = Math.min(TOTAL_HEADING_CHARS, Math.floor(elapsed / msPerChar) + 1);
+                setTypedCount((prev) => (prev === nextCount ? prev : nextCount));
+                if (nextCount >= TOTAL_HEADING_CHARS) return;
+            }
+            rafId = window.requestAnimationFrame(step);
+        };
+
+        rafId = window.requestAnimationFrame(step);
+        return () => {
+            if (rafId) window.cancelAnimationFrame(rafId);
+        };
+    }, []);
+
+    const prefixTyped = HEADING_PREFIX.slice(0, Math.min(typedCount, HEADING_PREFIX.length));
+    const highlightTyped =
+        typedCount > HEADING_PREFIX.length
+            ? HEADING_HIGHLIGHT.slice(0, Math.min(typedCount - HEADING_PREFIX.length, HEADING_HIGHLIGHT.length))
+            : "";
+    const suffixTyped =
+        typedCount > HEADING_PREFIX.length + HEADING_HIGHLIGHT.length
+            ? HEADING_SUFFIX.slice(0, typedCount - HEADING_PREFIX.length - HEADING_HIGHLIGHT.length)
+            : "";
+
+    const isTypingComplete = typedCount >= TOTAL_HEADING_CHARS;
+    const isHighlightComplete = typedCount >= HEADING_PREFIX.length + HEADING_HIGHLIGHT.length;
+
+    const caretElement = (
+        <motion.span
+            aria-hidden="true"
+            animate={
+                isTypingComplete
+                    ? { opacity: [1, 0, 1] }
+                    : { opacity: 1 }
+            }
+            transition={
+                isTypingComplete
+                    ? { repeat: Infinity, duration: 0.9, ease: "easeInOut" }
+                    : { duration: 0.1 }
+            }
+            className="inline-block w-[3px] h-[0.88em] align-middle ml-1 -mt-1 rounded-full bg-gradient-to-b from-[#65a30d] to-cyan-500 dark:from-[#C4F000] dark:to-cyan-400 shadow-[0_0_10px_rgba(196,240,0,0.75)]"
+        />
+    );
     // Parent stagger variants
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -91,19 +157,42 @@ const Banner = () => {
                     </motion.div>
 
                     <motion.h1 
-                        variants={textItemVariants}
-                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-slate-600 dark:text-gray-400"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.35 }}
+                        aria-label={`${HEADING_PREFIX}${HEADING_HIGHLIGHT}${HEADING_SUFFIX}`}
+                        className="relative text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight text-slate-600 dark:text-gray-400"
                     >
-                        I am <span className="relative inline-block text-slate-900 dark:text-white font-semibold">
-                            Web Developer
-                            <motion.span
-                                initial={{ scaleX: 0 }}
-                                animate={{ scaleX: 1 }}
-                                transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-                                className="absolute -bottom-1 left-0 w-full h-[3px] origin-left rounded-full bg-gradient-to-r from-[#65a30d] via-[#C4F000] to-cyan-400"
-                            />
-                        </span>,{' '}
-                        indie maker, and digital nomad living on the internet.
+                        {/* Invisible placeholder reserves exact multi-line height so typing never shifts layout */}
+                        <span aria-hidden="true" className="invisible select-none block">
+                            {HEADING_PREFIX}
+                            <span className="font-semibold">{HEADING_HIGHLIGHT}</span>
+                            {HEADING_SUFFIX}
+                        </span>
+
+                        {/* Smooth character-by-character typing overlay */}
+                        <span aria-hidden="true" className="absolute inset-0 block">
+                            {prefixTyped}
+                            {typedCount <= HEADING_PREFIX.length && caretElement}
+
+                            {highlightTyped && (
+                                <span className="relative inline-block text-slate-900 dark:text-white font-semibold">
+                                    {highlightTyped}
+                                    <motion.span
+                                        initial={{ scaleX: 0 }}
+                                        animate={{ scaleX: isHighlightComplete ? 1 : 0 }}
+                                        transition={{ duration: 0.65, ease: "easeOut" }}
+                                        className="absolute -bottom-1 left-0 w-full h-[3px] origin-left rounded-full bg-gradient-to-r from-[#65a30d] via-[#C4F000] to-cyan-400"
+                                    />
+                                    {typedCount > HEADING_PREFIX.length &&
+                                        typedCount <= HEADING_PREFIX.length + HEADING_HIGHLIGHT.length &&
+                                        caretElement}
+                                </span>
+                            )}
+
+                            {suffixTyped}
+                            {typedCount > HEADING_PREFIX.length + HEADING_HIGHLIGHT.length && caretElement}
+                        </span>
                     </motion.h1>
 
                     <motion.p 
